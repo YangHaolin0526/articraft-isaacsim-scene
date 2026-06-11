@@ -1,9 +1,10 @@
 # Articraft Isaac Sim Scene
 
-An interactive USD scene containing three procedurally textured articulated assets
-assembled in a room layout, ready to open in NVIDIA Isaac Sim or view in Blender.
+Interactive USD scenes containing three procedurally textured articulated assets
+assembled in a room layout or side-by-side comparison, ready to open in NVIDIA
+Isaac Sim or Blender.
 
-![Scene snapshot](output/isaacsim/interactive_scene_snapshot.png)
+![All-assets comparison (base left, textured right)](output/isaacsim/all_assets_comparison_cycles.png)
 
 ## Assets
 
@@ -17,56 +18,82 @@ assembled in a room layout, ready to open in NVIDIA Isaac Sim or view in Blender
 
 ```
 .
-├── build_interactive_scene.py      # Rebuild the USD stage from URDFs + textured meshes
-├── view_interactive_scene.py       # Open the scene in Blender (GUI or headless render)
-├── open_in_isaacsim.sh             # Launch Isaac Sim (GUI or headless)
-├── isaacsim_render_comparison.py   # Shared USD / URDF helpers used by the build script
+├── build_interactive_scene.py       # Rebuild interactive_scene.usd from scratch
+├── view_interactive_scene.py        # Open the scene in Blender (GUI or headless)
+├── open_in_isaacsim.sh              # Launch interactive_scene.usd in Isaac Sim
+├── isaacsim_render_comparison.py    # Shared USD/URDF helpers; builds comparison stages
 └── output/
     ├── isaacsim/
-    │   ├── interactive_scene.usd           # Pre-built USD stage (portable relative paths)
-    │   └── interactive_scene_snapshot.png  # Cycles-rendered preview
+    │   ├── interactive_scene.usd              # All 3 assets fully textured, room layout
+    │   ├── interactive_scene_snapshot.png
+    │   ├── all_assets_comparison.usd          ← OPEN THIS for base vs textured comparison
+    │   ├── all_assets_comparison_cycles.png   # Path-traced reference render
+    │   ├── desk_lamp_comparison.usd
+    │   ├── desk_lamp_comparison_cycles.png
+    │   ├── sofa_comparison.usd
+    │   ├── sofa_comparison_cycles.png
+    │   ├── coffee_table_comparison.usd
+    │   └── coffee_table_comparison_cycles.png
     └── textured_meshes/
-        ├── desk_lamp/   *_tex.png
-        ├── sofa/        *_tex.png
-        └── coffee_table/ *_tex.png
+        ├── desk_lamp/     *_tex.png  (6 textures)
+        ├── sofa/          *_tex.png  (8 textures)
+        └── coffee_table/  *_tex.png  (8 textures)
 ```
 
-## Opening the scene
+## Which USD to open
 
-### Option A — Isaac Sim (requires driver ≥ 550.90.07)
+| Goal | File |
+|---|---|
+| Base vs textured comparison — all 3 assets | `output/isaacsim/all_assets_comparison.usd` |
+| Per-asset comparison | `output/isaacsim/<asset>_comparison.usd` |
+| Fully textured room scene | `output/isaacsim/interactive_scene.usd` |
+
+The comparison USDs place the **bare/flat-material** version on the left and the
+**UV-textured PBR** version on the right at the same scale, position, and physics
+hierarchy.
+
+## Opening in Isaac Sim
 
 ```bash
-./open_in_isaacsim.sh              # GUI mode
-./open_in_isaacsim.sh --headless   # Headless mode
-./open_in_isaacsim.sh --gpu 2      # Use specific GPU
+# GUI — recommended for comparison viewing
+./open_in_isaacsim.sh
+
+# To open a specific USD, edit USD_FILE in open_in_isaacsim.sh, or use:
+conda run -n isaacsim_render python -c "
+from isaacsim import SimulationApp
+app = SimulationApp({'headless': False, 'renderer': 'PathTracing'})
+import omni.usd
+omni.usd.get_context().open_stage('output/isaacsim/all_assets_comparison.usd')
+while app.is_running(): app.update()
+app.close()
+"
 ```
 
-Requires a `conda` environment named `isaacsim_render` with Isaac Sim 6.x installed.
+Requires:
+- NVIDIA driver ≥ 550.90.07 (RTX/PathTracing)
+- `conda` environment `isaacsim_render` with Isaac Sim 6.x
 
-### Option B — Blender (works with driver ≥ 535, tested with Blender 4.1)
+**Fallback (driver ≥ 535, Blender 4.1):**
 
 ```bash
-# GUI — interactive viewport
 CUDA_VISIBLE_DEVICES=0 /path/to/blender --python view_interactive_scene.py
-
-# Headless — renders output/isaacsim/interactive_scene_snapshot.png
-CUDA_VISIBLE_DEVICES=0 /path/to/blender --background --python view_interactive_scene.py
 ```
-
-## Rebuilding the USD stage
-
-If you want to regenerate `interactive_scene.usd` from scratch (e.g. after modifying
-textures or mesh geometry):
-
-```bash
-conda run -n isaacsim_render python build_interactive_scene.py
-```
-
-The script reads appearance URDFs and textured OBJ/PNG meshes relative to its own
-directory, so it works from any clone location as long as the `output/` tree is present.
 
 ## Texture paths
 
-All texture references inside `interactive_scene.usd` use portable relative paths
-(`../textured_meshes/<asset>/<asset>_<link>_tex.png`) so the stage resolves correctly
-from any directory, provided the repo layout above is preserved.
+All `.usd` files in `output/isaacsim/` use **portable relative paths** for textures:
+`../textured_meshes/<asset>/<asset>_<part>_tex.png`
+
+These resolve correctly from any clone location as long as the `output/` directory
+structure is preserved.
+
+## Rebuilding from source
+
+```bash
+# Rebuild interactive_scene.usd
+conda run -n isaacsim_render python build_interactive_scene.py
+
+# Rebuild comparison stages (requires appearance URDFs in output/<asset>/)
+conda run -n isaacsim_render python isaacsim_render_comparison.py --no-render
+conda run -n isaacsim_render python isaacsim_render_comparison.py --asset desk_lamp --no-render
+```

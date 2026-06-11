@@ -1,0 +1,668 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene"
+    {
+    }
+
+    def DomeLight "DomeLight"
+    {
+        color3f inputs:color = (0.95, 0.97, 1)
+        float inputs:intensity = 450
+    }
+
+    def DistantLight "KeyLight"
+    {
+        float inputs:angle = 0.35
+        float inputs:intensity = 2300
+        float3 xformOp:rotateXYZ = (-45, 0, 35)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def DistantLight "FillLight"
+    {
+        float inputs:angle = 0.6
+        float inputs:intensity = 650
+        float3 xformOp:rotateXYZ = (-20, 0, -140)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Mesh "Ground"
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        rel material:binding = </World/GroundMaterial>
+        point3f[] points = [(-2.2, -2.2, -0.002), (2.2, -2.2, -0.002), (2.2, 2.2, -0.002), (-2.2, 2.2, -0.002)]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "GroundMaterial"
+    {
+        token outputs:surface.connect = </World/GroundMaterial/PreviewSurface.outputs:surface>
+
+        def Shader "PreviewSurface"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.42, 0.42, 0.4)
+            float inputs:roughness = 0.85
+            token outputs:surface
+        }
+    }
+
+    def Xform "sofa"
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Xform "Bare"
+        {
+            double3 xformOp:translate = (-0.375, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Mesh "seat_cushion"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Bare/seat_cushion_Material>
+                point3f[] points = [(-0.9, -0.275, -0.06), (0.9, -0.275, -0.06), (0.9, 0.275, -0.06), (-0.9, 0.275, -0.06), (-0.9, -0.275, 0.06), (0.9, -0.275, 0.06), (0.9, 0.275, 0.06), (-0.9, 0.275, 0.06)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0, 0, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "seat_cushion_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/seat_cushion_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.35, 0.4, 0.5)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Mesh "back_cushion"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Bare/back_cushion_Material>
+                point3f[] points = [(-0.9, -0.06, -0.225), (0.9, -0.06, -0.225), (0.9, 0.06, -0.225), (-0.9, 0.06, -0.225), (-0.9, -0.06, 0.225), (0.9, -0.06, 0.225), (0.9, 0.06, 0.225), (-0.9, 0.06, 0.225)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0, 0.215, 0.345)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "back_cushion_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/back_cushion_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.35, 0.4, 0.5)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Mesh "left_arm"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Bare/left_arm_Material>
+                point3f[] points = [(-0.05, -0.275, -0.15), (0.05, -0.275, -0.15), (0.05, 0.275, -0.15), (-0.05, 0.275, -0.15), (-0.05, -0.275, 0.15), (0.05, -0.275, 0.15), (0.05, 0.275, 0.15), (-0.05, 0.275, 0.15)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (-0.95, 0, 0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "left_arm_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/left_arm_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.33, 0.38, 0.48)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Mesh "right_arm"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Bare/right_arm_Material>
+                point3f[] points = [(-0.05, -0.275, -0.15), (0.05, -0.275, -0.15), (0.05, 0.275, -0.15), (-0.05, 0.275, -0.15), (-0.05, -0.275, 0.15), (0.05, -0.275, 0.15), (0.05, 0.275, 0.15), (-0.05, 0.275, 0.15)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0.95, 0, 0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "right_arm_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/right_arm_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.33, 0.38, 0.48)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Mesh "front_left_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Bare/front_left_leg_Material>
+                point3f[] points = [(0.02, 0, 0.2), (0.02, 0, -0.2), (0.018478, 0.007654, 0.2), (0.018478, 0.007654, -0.2), (0.014142, 0.014142, 0.2), (0.014142, 0.014142, -0.2), (0.007654, 0.018478, 0.2), (0.007654, 0.018478, -0.2), (0, 0.02, 0.2), (0, 0.02, -0.2), (-0.007654, 0.018478, 0.2), (-0.007654, 0.018478, -0.2), (-0.014142, 0.014142, 0.2), (-0.014142, 0.014142, -0.2), (-0.018478, 0.007654, 0.2), (-0.018478, 0.007654, -0.2), (-0.02, 0, 0.2), (-0.02, 0, -0.2), (-0.018478, -0.007654, 0.2), (-0.018478, -0.007654, -0.2), (-0.014142, -0.014142, 0.2), (-0.014142, -0.014142, -0.2), (-0.007654, -0.018478, 0.2), (-0.007654, -0.018478, -0.2), (-0, -0.02, 0.2), (-0, -0.02, -0.2), (0.007654, -0.018478, 0.2), (0.007654, -0.018478, -0.2), (0.014142, -0.014142, 0.2), (0.014142, -0.014142, -0.2), (0.018478, -0.007654, 0.2), (0.018478, -0.007654, -0.2), (0, 0, 0.2), (0, 0, -0.2)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (-0.82, -0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "front_left_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/front_left_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Mesh "front_right_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Bare/front_right_leg_Material>
+                point3f[] points = [(0.02, 0, 0.2), (0.02, 0, -0.2), (0.018478, 0.007654, 0.2), (0.018478, 0.007654, -0.2), (0.014142, 0.014142, 0.2), (0.014142, 0.014142, -0.2), (0.007654, 0.018478, 0.2), (0.007654, 0.018478, -0.2), (0, 0.02, 0.2), (0, 0.02, -0.2), (-0.007654, 0.018478, 0.2), (-0.007654, 0.018478, -0.2), (-0.014142, 0.014142, 0.2), (-0.014142, 0.014142, -0.2), (-0.018478, 0.007654, 0.2), (-0.018478, 0.007654, -0.2), (-0.02, 0, 0.2), (-0.02, 0, -0.2), (-0.018478, -0.007654, 0.2), (-0.018478, -0.007654, -0.2), (-0.014142, -0.014142, 0.2), (-0.014142, -0.014142, -0.2), (-0.007654, -0.018478, 0.2), (-0.007654, -0.018478, -0.2), (-0, -0.02, 0.2), (-0, -0.02, -0.2), (0.007654, -0.018478, 0.2), (0.007654, -0.018478, -0.2), (0.014142, -0.014142, 0.2), (0.014142, -0.014142, -0.2), (0.018478, -0.007654, 0.2), (0.018478, -0.007654, -0.2), (0, 0, 0.2), (0, 0, -0.2)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0.82, -0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "front_right_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/front_right_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Mesh "rear_left_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Bare/rear_left_leg_Material>
+                point3f[] points = [(0.02, 0, 0.2), (0.02, 0, -0.2), (0.018478, 0.007654, 0.2), (0.018478, 0.007654, -0.2), (0.014142, 0.014142, 0.2), (0.014142, 0.014142, -0.2), (0.007654, 0.018478, 0.2), (0.007654, 0.018478, -0.2), (0, 0.02, 0.2), (0, 0.02, -0.2), (-0.007654, 0.018478, 0.2), (-0.007654, 0.018478, -0.2), (-0.014142, 0.014142, 0.2), (-0.014142, 0.014142, -0.2), (-0.018478, 0.007654, 0.2), (-0.018478, 0.007654, -0.2), (-0.02, 0, 0.2), (-0.02, 0, -0.2), (-0.018478, -0.007654, 0.2), (-0.018478, -0.007654, -0.2), (-0.014142, -0.014142, 0.2), (-0.014142, -0.014142, -0.2), (-0.007654, -0.018478, 0.2), (-0.007654, -0.018478, -0.2), (-0, -0.02, 0.2), (-0, -0.02, -0.2), (0.007654, -0.018478, 0.2), (0.007654, -0.018478, -0.2), (0.014142, -0.014142, 0.2), (0.014142, -0.014142, -0.2), (0.018478, -0.007654, 0.2), (0.018478, -0.007654, -0.2), (0, 0, 0.2), (0, 0, -0.2)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (-0.82, 0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "rear_left_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/rear_left_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Mesh "rear_right_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Bare/rear_right_leg_Material>
+                point3f[] points = [(0.02, 0, 0.2), (0.02, 0, -0.2), (0.018478, 0.007654, 0.2), (0.018478, 0.007654, -0.2), (0.014142, 0.014142, 0.2), (0.014142, 0.014142, -0.2), (0.007654, 0.018478, 0.2), (0.007654, 0.018478, -0.2), (0, 0.02, 0.2), (0, 0.02, -0.2), (-0.007654, 0.018478, 0.2), (-0.007654, 0.018478, -0.2), (-0.014142, 0.014142, 0.2), (-0.014142, 0.014142, -0.2), (-0.018478, 0.007654, 0.2), (-0.018478, 0.007654, -0.2), (-0.02, 0, 0.2), (-0.02, 0, -0.2), (-0.018478, -0.007654, 0.2), (-0.018478, -0.007654, -0.2), (-0.014142, -0.014142, 0.2), (-0.014142, -0.014142, -0.2), (-0.007654, -0.018478, 0.2), (-0.007654, -0.018478, -0.2), (-0, -0.02, 0.2), (-0, -0.02, -0.2), (0.007654, -0.018478, 0.2), (0.007654, -0.018478, -0.2), (0.014142, -0.014142, 0.2), (0.014142, -0.014142, -0.2), (0.018478, -0.007654, 0.2), (0.018478, -0.007654, -0.2), (0, 0, 0.2), (0, 0, -0.2)]
+                texCoord2f[] primvars:st = [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0.82, 0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "rear_right_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Bare/rear_right_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+        }
+
+        def Xform "Textured"
+        {
+            double3 xformOp:translate = (0.375, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+
+            def Mesh "seat_cushion"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Textured/seat_cushion_Material>
+                point3f[] points = [(-0.9, -0.275, -0.06), (0.9, -0.275, -0.06), (0.9, 0.275, -0.06), (-0.9, 0.275, -0.06), (-0.9, -0.275, 0.06), (0.9, -0.275, 0.06), (0.9, 0.275, 0.06), (-0.9, 0.275, 0.06)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 1), (1, 0), (0, 0), (0, 1), (1, 1), (0, 0), (1, 0), (1, 1), (0, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 0), (0, 0), (1, 0), (0, 0), (1, 0), (1, 1), (1, 1), (1, 0), (1, 1), (1, 0), (1, 1), (0, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (0, 0), (0, 0), (0, 1), (0, 0), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0, 0, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "seat_cushion_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/seat_cushion_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.35, 0.4, 0.5)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/seat_cushion_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_seat_cushion_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/seat_cushion_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+
+            def Mesh "back_cushion"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Textured/back_cushion_Material>
+                point3f[] points = [(-0.9, -0.06, -0.225), (0.9, -0.06, -0.225), (0.9, 0.06, -0.225), (-0.9, 0.06, -0.225), (-0.9, -0.06, 0.225), (0.9, -0.06, 0.225), (0.9, 0.06, 0.225), (-0.9, 0.06, 0.225)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 1), (1, 0), (0, 0), (0, 1), (1, 1), (0, 0), (1, 0), (1, 1), (0, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 0), (0, 0), (1, 0), (0, 0), (1, 0), (1, 1), (1, 1), (1, 0), (1, 1), (1, 0), (1, 1), (0, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (0, 0), (0, 0), (0, 1), (0, 0), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0, 0.215, 0.345)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "back_cushion_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/back_cushion_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.35, 0.4, 0.5)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/back_cushion_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_back_cushion_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/back_cushion_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+
+            def Mesh "left_arm"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Textured/left_arm_Material>
+                point3f[] points = [(-0.05, -0.275, -0.15), (0.05, -0.275, -0.15), (0.05, 0.275, -0.15), (-0.05, 0.275, -0.15), (-0.05, -0.275, 0.15), (0.05, -0.275, 0.15), (0.05, 0.275, 0.15), (-0.05, 0.275, 0.15)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 1), (1, 0), (0, 0), (0, 1), (1, 1), (0, 0), (1, 0), (1, 1), (0, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 0), (0, 0), (1, 0), (0, 0), (1, 0), (1, 1), (1, 1), (1, 0), (1, 1), (1, 0), (1, 1), (0, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (0, 0), (0, 0), (0, 1), (0, 0), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (-0.95, 0, 0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "left_arm_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/left_arm_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.33, 0.38, 0.48)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/left_arm_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_left_arm_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/left_arm_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+
+            def Mesh "right_arm"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+                rel material:binding = </World/sofa/Textured/right_arm_Material>
+                point3f[] points = [(-0.05, -0.275, -0.15), (0.05, -0.275, -0.15), (0.05, 0.275, -0.15), (-0.05, 0.275, -0.15), (-0.05, -0.275, 0.15), (0.05, -0.275, 0.15), (0.05, 0.275, 0.15), (-0.05, 0.275, 0.15)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 1), (1, 0), (0, 0), (0, 1), (1, 1), (0, 0), (1, 0), (1, 1), (0, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 0), (0, 0), (1, 0), (0, 0), (1, 0), (1, 1), (1, 1), (1, 0), (1, 1), (1, 0), (1, 1), (0, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (0, 0), (0, 0), (0, 1), (0, 0), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0.95, 0, 0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "right_arm_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/right_arm_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.33, 0.38, 0.48)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/right_arm_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_right_arm_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/right_arm_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+
+            def Mesh "front_left_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Textured/front_left_leg_Material>
+                point3f[] points = [(0.025, 0, 0.06), (0.025, 0, -0.06), (0.023097, 0.009567, 0.06), (0.023097, 0.009567, -0.06), (0.017678, 0.017678, 0.06), (0.017678, 0.017678, -0.06), (0.009567, 0.023097, 0.06), (0.009567, 0.023097, -0.06), (0, 0.025, 0.06), (0, 0.025, -0.06), (-0.009567, 0.023097, 0.06), (-0.009567, 0.023097, -0.06), (-0.017678, 0.017678, 0.06), (-0.017678, 0.017678, -0.06), (-0.023097, 0.009567, 0.06), (-0.023097, 0.009567, -0.06), (-0.025, 0, 0.06), (-0.025, 0, -0.06), (-0.023097, -0.009567, 0.06), (-0.023097, -0.009567, -0.06), (-0.017678, -0.017678, 0.06), (-0.017678, -0.017678, -0.06), (-0.009567, -0.023097, 0.06), (-0.009567, -0.023097, -0.06), (-0, -0.025, 0.06), (-0, -0.025, -0.06), (0.009567, -0.023097, 0.06), (0.009567, -0.023097, -0.06), (0.017678, -0.017678, 0.06), (0.017678, -0.017678, -0.06), (0.023097, -0.009567, 0.06), (0.023097, -0.009567, -0.06), (0, 0, 0.06), (0, 0, -0.06)]
+                texCoord2f[] primvars:st = [(1, 0.5), (1, 0.5), (0.96194, 0.69134), (1, 0.5), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.85356, 0.85356), (0.96194, 0.69134), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.69134, 0.96194), (0.85356, 0.85356), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.5, 1), (0.69134, 0.96194), (0.5, 1), (0.5, 1), (0.5, 1), (0.5, 1), (0.30866, 0.96194), (0.5, 1), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.14644, 0.85356), (0.30866, 0.96194), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.03806, 0.69134), (0.14644, 0.85356), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0, 0.5), (0.03806, 0.69134), (0, 0.5), (0, 0.5), (0, 0.5), (0, 0.5), (0.03806, 0.30866), (0, 0.5), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.14644, 0.14644), (0.03806, 0.30866), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.30866, 0.03806), (0.14644, 0.14644), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.5, 0), (0.30866, 0.03806), (0.5, 0), (0.5, 0), (0.5, 0), (0.5, 0), (0.69134, 0.03806), (0.5, 0), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.85356, 0.14644), (0.69134, 0.03806), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.96194, 0.30866), (0.85356, 0.14644), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (1, 0.5), (0.96194, 0.30866), (1, 0.5), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.69134), (0.5, 0.5), (0.96194, 0.69134), (1, 0.5), (0.5, 0.5), (0.96194, 0.69134), (0.85356, 0.85356), (0.5, 0.5), (0.85356, 0.85356), (0.96194, 0.69134), (0.5, 0.5), (0.85356, 0.85356), (0.69134, 0.96194), (0.5, 0.5), (0.69134, 0.96194), (0.85356, 0.85356), (0.5, 0.5), (0.69134, 0.96194), (0.5, 1), (0.5, 0.5), (0.5, 1), (0.69134, 0.96194), (0.5, 0.5), (0.5, 1), (0.30866, 0.96194), (0.5, 0.5), (0.30866, 0.96194), (0.5, 1), (0.5, 0.5), (0.30866, 0.96194), (0.14644, 0.85356), (0.5, 0.5), (0.14644, 0.85356), (0.30866, 0.96194), (0.5, 0.5), (0.14644, 0.85356), (0.03806, 0.69134), (0.5, 0.5), (0.03806, 0.69134), (0.14644, 0.85356), (0.5, 0.5), (0.03806, 0.69134), (0, 0.5), (0.5, 0.5), (0, 0.5), (0.03806, 0.69134), (0.5, 0.5), (0, 0.5), (0.03806, 0.30866), (0.5, 0.5), (0.03806, 0.30866), (0, 0.5), (0.5, 0.5), (0.03806, 0.30866), (0.14644, 0.14644), (0.5, 0.5), (0.14644, 0.14644), (0.03806, 0.30866), (0.5, 0.5), (0.14644, 0.14644), (0.30866, 0.03806), (0.5, 0.5), (0.30866, 0.03806), (0.14644, 0.14644), (0.5, 0.5), (0.30866, 0.03806), (0.5, 0), (0.5, 0.5), (0.5, 0), (0.30866, 0.03806), (0.5, 0.5), (0.5, 0), (0.69134, 0.03806), (0.5, 0.5), (0.69134, 0.03806), (0.5, 0), (0.5, 0.5), (0.69134, 0.03806), (0.85356, 0.14644), (0.5, 0.5), (0.85356, 0.14644), (0.69134, 0.03806), (0.5, 0.5), (0.85356, 0.14644), (0.96194, 0.30866), (0.5, 0.5), (0.96194, 0.30866), (0.85356, 0.14644), (0.5, 0.5), (0.96194, 0.30866), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.30866)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (-0.82, -0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "front_left_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/front_left_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/front_left_leg_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_front_left_leg_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/front_left_leg_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+
+            def Mesh "front_right_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Textured/front_right_leg_Material>
+                point3f[] points = [(0.025, 0, 0.06), (0.025, 0, -0.06), (0.023097, 0.009567, 0.06), (0.023097, 0.009567, -0.06), (0.017678, 0.017678, 0.06), (0.017678, 0.017678, -0.06), (0.009567, 0.023097, 0.06), (0.009567, 0.023097, -0.06), (0, 0.025, 0.06), (0, 0.025, -0.06), (-0.009567, 0.023097, 0.06), (-0.009567, 0.023097, -0.06), (-0.017678, 0.017678, 0.06), (-0.017678, 0.017678, -0.06), (-0.023097, 0.009567, 0.06), (-0.023097, 0.009567, -0.06), (-0.025, 0, 0.06), (-0.025, 0, -0.06), (-0.023097, -0.009567, 0.06), (-0.023097, -0.009567, -0.06), (-0.017678, -0.017678, 0.06), (-0.017678, -0.017678, -0.06), (-0.009567, -0.023097, 0.06), (-0.009567, -0.023097, -0.06), (-0, -0.025, 0.06), (-0, -0.025, -0.06), (0.009567, -0.023097, 0.06), (0.009567, -0.023097, -0.06), (0.017678, -0.017678, 0.06), (0.017678, -0.017678, -0.06), (0.023097, -0.009567, 0.06), (0.023097, -0.009567, -0.06), (0, 0, 0.06), (0, 0, -0.06)]
+                texCoord2f[] primvars:st = [(1, 0.5), (1, 0.5), (0.96194, 0.69134), (1, 0.5), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.85356, 0.85356), (0.96194, 0.69134), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.69134, 0.96194), (0.85356, 0.85356), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.5, 1), (0.69134, 0.96194), (0.5, 1), (0.5, 1), (0.5, 1), (0.5, 1), (0.30866, 0.96194), (0.5, 1), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.14644, 0.85356), (0.30866, 0.96194), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.03806, 0.69134), (0.14644, 0.85356), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0, 0.5), (0.03806, 0.69134), (0, 0.5), (0, 0.5), (0, 0.5), (0, 0.5), (0.03806, 0.30866), (0, 0.5), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.14644, 0.14644), (0.03806, 0.30866), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.30866, 0.03806), (0.14644, 0.14644), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.5, 0), (0.30866, 0.03806), (0.5, 0), (0.5, 0), (0.5, 0), (0.5, 0), (0.69134, 0.03806), (0.5, 0), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.85356, 0.14644), (0.69134, 0.03806), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.96194, 0.30866), (0.85356, 0.14644), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (1, 0.5), (0.96194, 0.30866), (1, 0.5), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.69134), (0.5, 0.5), (0.96194, 0.69134), (1, 0.5), (0.5, 0.5), (0.96194, 0.69134), (0.85356, 0.85356), (0.5, 0.5), (0.85356, 0.85356), (0.96194, 0.69134), (0.5, 0.5), (0.85356, 0.85356), (0.69134, 0.96194), (0.5, 0.5), (0.69134, 0.96194), (0.85356, 0.85356), (0.5, 0.5), (0.69134, 0.96194), (0.5, 1), (0.5, 0.5), (0.5, 1), (0.69134, 0.96194), (0.5, 0.5), (0.5, 1), (0.30866, 0.96194), (0.5, 0.5), (0.30866, 0.96194), (0.5, 1), (0.5, 0.5), (0.30866, 0.96194), (0.14644, 0.85356), (0.5, 0.5), (0.14644, 0.85356), (0.30866, 0.96194), (0.5, 0.5), (0.14644, 0.85356), (0.03806, 0.69134), (0.5, 0.5), (0.03806, 0.69134), (0.14644, 0.85356), (0.5, 0.5), (0.03806, 0.69134), (0, 0.5), (0.5, 0.5), (0, 0.5), (0.03806, 0.69134), (0.5, 0.5), (0, 0.5), (0.03806, 0.30866), (0.5, 0.5), (0.03806, 0.30866), (0, 0.5), (0.5, 0.5), (0.03806, 0.30866), (0.14644, 0.14644), (0.5, 0.5), (0.14644, 0.14644), (0.03806, 0.30866), (0.5, 0.5), (0.14644, 0.14644), (0.30866, 0.03806), (0.5, 0.5), (0.30866, 0.03806), (0.14644, 0.14644), (0.5, 0.5), (0.30866, 0.03806), (0.5, 0), (0.5, 0.5), (0.5, 0), (0.30866, 0.03806), (0.5, 0.5), (0.5, 0), (0.69134, 0.03806), (0.5, 0.5), (0.69134, 0.03806), (0.5, 0), (0.5, 0.5), (0.69134, 0.03806), (0.85356, 0.14644), (0.5, 0.5), (0.85356, 0.14644), (0.69134, 0.03806), (0.5, 0.5), (0.85356, 0.14644), (0.96194, 0.30866), (0.5, 0.5), (0.96194, 0.30866), (0.85356, 0.14644), (0.5, 0.5), (0.96194, 0.30866), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.30866)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0.82, -0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "front_right_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/front_right_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/front_right_leg_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_front_right_leg_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/front_right_leg_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+
+            def Mesh "rear_left_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Textured/rear_left_leg_Material>
+                point3f[] points = [(0.025, 0, 0.06), (0.025, 0, -0.06), (0.023097, 0.009567, 0.06), (0.023097, 0.009567, -0.06), (0.017678, 0.017678, 0.06), (0.017678, 0.017678, -0.06), (0.009567, 0.023097, 0.06), (0.009567, 0.023097, -0.06), (0, 0.025, 0.06), (0, 0.025, -0.06), (-0.009567, 0.023097, 0.06), (-0.009567, 0.023097, -0.06), (-0.017678, 0.017678, 0.06), (-0.017678, 0.017678, -0.06), (-0.023097, 0.009567, 0.06), (-0.023097, 0.009567, -0.06), (-0.025, 0, 0.06), (-0.025, 0, -0.06), (-0.023097, -0.009567, 0.06), (-0.023097, -0.009567, -0.06), (-0.017678, -0.017678, 0.06), (-0.017678, -0.017678, -0.06), (-0.009567, -0.023097, 0.06), (-0.009567, -0.023097, -0.06), (-0, -0.025, 0.06), (-0, -0.025, -0.06), (0.009567, -0.023097, 0.06), (0.009567, -0.023097, -0.06), (0.017678, -0.017678, 0.06), (0.017678, -0.017678, -0.06), (0.023097, -0.009567, 0.06), (0.023097, -0.009567, -0.06), (0, 0, 0.06), (0, 0, -0.06)]
+                texCoord2f[] primvars:st = [(1, 0.5), (1, 0.5), (0.96194, 0.69134), (1, 0.5), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.85356, 0.85356), (0.96194, 0.69134), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.69134, 0.96194), (0.85356, 0.85356), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.5, 1), (0.69134, 0.96194), (0.5, 1), (0.5, 1), (0.5, 1), (0.5, 1), (0.30866, 0.96194), (0.5, 1), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.14644, 0.85356), (0.30866, 0.96194), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.03806, 0.69134), (0.14644, 0.85356), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0, 0.5), (0.03806, 0.69134), (0, 0.5), (0, 0.5), (0, 0.5), (0, 0.5), (0.03806, 0.30866), (0, 0.5), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.14644, 0.14644), (0.03806, 0.30866), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.30866, 0.03806), (0.14644, 0.14644), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.5, 0), (0.30866, 0.03806), (0.5, 0), (0.5, 0), (0.5, 0), (0.5, 0), (0.69134, 0.03806), (0.5, 0), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.85356, 0.14644), (0.69134, 0.03806), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.96194, 0.30866), (0.85356, 0.14644), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (1, 0.5), (0.96194, 0.30866), (1, 0.5), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.69134), (0.5, 0.5), (0.96194, 0.69134), (1, 0.5), (0.5, 0.5), (0.96194, 0.69134), (0.85356, 0.85356), (0.5, 0.5), (0.85356, 0.85356), (0.96194, 0.69134), (0.5, 0.5), (0.85356, 0.85356), (0.69134, 0.96194), (0.5, 0.5), (0.69134, 0.96194), (0.85356, 0.85356), (0.5, 0.5), (0.69134, 0.96194), (0.5, 1), (0.5, 0.5), (0.5, 1), (0.69134, 0.96194), (0.5, 0.5), (0.5, 1), (0.30866, 0.96194), (0.5, 0.5), (0.30866, 0.96194), (0.5, 1), (0.5, 0.5), (0.30866, 0.96194), (0.14644, 0.85356), (0.5, 0.5), (0.14644, 0.85356), (0.30866, 0.96194), (0.5, 0.5), (0.14644, 0.85356), (0.03806, 0.69134), (0.5, 0.5), (0.03806, 0.69134), (0.14644, 0.85356), (0.5, 0.5), (0.03806, 0.69134), (0, 0.5), (0.5, 0.5), (0, 0.5), (0.03806, 0.69134), (0.5, 0.5), (0, 0.5), (0.03806, 0.30866), (0.5, 0.5), (0.03806, 0.30866), (0, 0.5), (0.5, 0.5), (0.03806, 0.30866), (0.14644, 0.14644), (0.5, 0.5), (0.14644, 0.14644), (0.03806, 0.30866), (0.5, 0.5), (0.14644, 0.14644), (0.30866, 0.03806), (0.5, 0.5), (0.30866, 0.03806), (0.14644, 0.14644), (0.5, 0.5), (0.30866, 0.03806), (0.5, 0), (0.5, 0.5), (0.5, 0), (0.30866, 0.03806), (0.5, 0.5), (0.5, 0), (0.69134, 0.03806), (0.5, 0.5), (0.69134, 0.03806), (0.5, 0), (0.5, 0.5), (0.69134, 0.03806), (0.85356, 0.14644), (0.5, 0.5), (0.85356, 0.14644), (0.69134, 0.03806), (0.5, 0.5), (0.85356, 0.14644), (0.96194, 0.30866), (0.5, 0.5), (0.96194, 0.30866), (0.85356, 0.14644), (0.5, 0.5), (0.96194, 0.30866), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.30866)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (-0.82, 0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "rear_left_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/rear_left_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/rear_left_leg_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_rear_left_leg_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/rear_left_leg_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+
+            def Mesh "rear_right_leg"
+            {
+                int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+                int[] faceVertexIndices = [0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 7, 4, 7, 6, 6, 7, 9, 6, 9, 8, 8, 9, 11, 8, 11, 10, 10, 11, 13, 10, 13, 12, 12, 13, 15, 12, 15, 14, 14, 15, 17, 14, 17, 16, 16, 17, 19, 16, 19, 18, 18, 19, 21, 18, 21, 20, 20, 21, 23, 20, 23, 22, 22, 23, 25, 22, 25, 24, 24, 25, 27, 24, 27, 26, 26, 27, 29, 26, 29, 28, 28, 29, 31, 28, 31, 30, 30, 31, 1, 30, 1, 0, 32, 0, 2, 33, 3, 1, 32, 2, 4, 33, 5, 3, 32, 4, 6, 33, 7, 5, 32, 6, 8, 33, 9, 7, 32, 8, 10, 33, 11, 9, 32, 10, 12, 33, 13, 11, 32, 12, 14, 33, 15, 13, 32, 14, 16, 33, 17, 15, 32, 16, 18, 33, 19, 17, 32, 18, 20, 33, 21, 19, 32, 20, 22, 33, 23, 21, 32, 22, 24, 33, 25, 23, 32, 24, 26, 33, 27, 25, 32, 26, 28, 33, 29, 27, 32, 28, 30, 33, 31, 29, 32, 30, 0, 33, 1, 31]
+                rel material:binding = </World/sofa/Textured/rear_right_leg_Material>
+                point3f[] points = [(0.025, 0, 0.06), (0.025, 0, -0.06), (0.023097, 0.009567, 0.06), (0.023097, 0.009567, -0.06), (0.017678, 0.017678, 0.06), (0.017678, 0.017678, -0.06), (0.009567, 0.023097, 0.06), (0.009567, 0.023097, -0.06), (0, 0.025, 0.06), (0, 0.025, -0.06), (-0.009567, 0.023097, 0.06), (-0.009567, 0.023097, -0.06), (-0.017678, 0.017678, 0.06), (-0.017678, 0.017678, -0.06), (-0.023097, 0.009567, 0.06), (-0.023097, 0.009567, -0.06), (-0.025, 0, 0.06), (-0.025, 0, -0.06), (-0.023097, -0.009567, 0.06), (-0.023097, -0.009567, -0.06), (-0.017678, -0.017678, 0.06), (-0.017678, -0.017678, -0.06), (-0.009567, -0.023097, 0.06), (-0.009567, -0.023097, -0.06), (-0, -0.025, 0.06), (-0, -0.025, -0.06), (0.009567, -0.023097, 0.06), (0.009567, -0.023097, -0.06), (0.017678, -0.017678, 0.06), (0.017678, -0.017678, -0.06), (0.023097, -0.009567, 0.06), (0.023097, -0.009567, -0.06), (0, 0, 0.06), (0, 0, -0.06)]
+                texCoord2f[] primvars:st = [(1, 0.5), (1, 0.5), (0.96194, 0.69134), (1, 0.5), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.96194, 0.69134), (0.85356, 0.85356), (0.96194, 0.69134), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.85356, 0.85356), (0.69134, 0.96194), (0.85356, 0.85356), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.69134, 0.96194), (0.5, 1), (0.69134, 0.96194), (0.5, 1), (0.5, 1), (0.5, 1), (0.5, 1), (0.30866, 0.96194), (0.5, 1), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.30866, 0.96194), (0.14644, 0.85356), (0.30866, 0.96194), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.14644, 0.85356), (0.03806, 0.69134), (0.14644, 0.85356), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0.03806, 0.69134), (0, 0.5), (0.03806, 0.69134), (0, 0.5), (0, 0.5), (0, 0.5), (0, 0.5), (0.03806, 0.30866), (0, 0.5), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.03806, 0.30866), (0.14644, 0.14644), (0.03806, 0.30866), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.14644, 0.14644), (0.30866, 0.03806), (0.14644, 0.14644), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.30866, 0.03806), (0.5, 0), (0.30866, 0.03806), (0.5, 0), (0.5, 0), (0.5, 0), (0.5, 0), (0.69134, 0.03806), (0.5, 0), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.69134, 0.03806), (0.85356, 0.14644), (0.69134, 0.03806), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.85356, 0.14644), (0.96194, 0.30866), (0.85356, 0.14644), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (0.96194, 0.30866), (1, 0.5), (0.96194, 0.30866), (1, 0.5), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.69134), (0.5, 0.5), (0.96194, 0.69134), (1, 0.5), (0.5, 0.5), (0.96194, 0.69134), (0.85356, 0.85356), (0.5, 0.5), (0.85356, 0.85356), (0.96194, 0.69134), (0.5, 0.5), (0.85356, 0.85356), (0.69134, 0.96194), (0.5, 0.5), (0.69134, 0.96194), (0.85356, 0.85356), (0.5, 0.5), (0.69134, 0.96194), (0.5, 1), (0.5, 0.5), (0.5, 1), (0.69134, 0.96194), (0.5, 0.5), (0.5, 1), (0.30866, 0.96194), (0.5, 0.5), (0.30866, 0.96194), (0.5, 1), (0.5, 0.5), (0.30866, 0.96194), (0.14644, 0.85356), (0.5, 0.5), (0.14644, 0.85356), (0.30866, 0.96194), (0.5, 0.5), (0.14644, 0.85356), (0.03806, 0.69134), (0.5, 0.5), (0.03806, 0.69134), (0.14644, 0.85356), (0.5, 0.5), (0.03806, 0.69134), (0, 0.5), (0.5, 0.5), (0, 0.5), (0.03806, 0.69134), (0.5, 0.5), (0, 0.5), (0.03806, 0.30866), (0.5, 0.5), (0.03806, 0.30866), (0, 0.5), (0.5, 0.5), (0.03806, 0.30866), (0.14644, 0.14644), (0.5, 0.5), (0.14644, 0.14644), (0.03806, 0.30866), (0.5, 0.5), (0.14644, 0.14644), (0.30866, 0.03806), (0.5, 0.5), (0.30866, 0.03806), (0.14644, 0.14644), (0.5, 0.5), (0.30866, 0.03806), (0.5, 0), (0.5, 0.5), (0.5, 0), (0.30866, 0.03806), (0.5, 0.5), (0.5, 0), (0.69134, 0.03806), (0.5, 0.5), (0.69134, 0.03806), (0.5, 0), (0.5, 0.5), (0.69134, 0.03806), (0.85356, 0.14644), (0.5, 0.5), (0.85356, 0.14644), (0.69134, 0.03806), (0.5, 0.5), (0.85356, 0.14644), (0.96194, 0.30866), (0.5, 0.5), (0.96194, 0.30866), (0.85356, 0.14644), (0.5, 0.5), (0.96194, 0.30866), (1, 0.5), (0.5, 0.5), (1, 0.5), (0.96194, 0.30866)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+                double3 xformOp:translate = (0.82, 0.215, 0.06)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Material "rear_right_leg_Material"
+            {
+                token outputs:surface.connect = </World/sofa/Textured/rear_right_leg_Material/PreviewSurface.outputs:surface>
+
+                def Shader "PreviewSurface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.12, 0.08, 0.05)
+                    color3f inputs:diffuseColor.connect = </World/sofa/Textured/rear_right_leg_Material/DiffuseTexture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:opacity = 1
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+
+                def Shader "PrimvarReader_st"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "DiffuseTexture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../textured_meshes/sofa/sofa_rear_right_leg_tex.png@
+                    float2 inputs:st.connect = </World/sofa/Textured/rear_right_leg_Material/PrimvarReader_st.outputs:result>
+                    color3f outputs:rgb
+                }
+            }
+        }
+    }
+}
+
