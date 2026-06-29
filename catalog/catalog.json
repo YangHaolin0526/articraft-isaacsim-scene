@@ -1,0 +1,552 @@
+[
+  {
+    "slug": "compact_toaster_oven",
+    "category": "appliance",
+    "name": "Compact toaster oven",
+    "image_subject": "A stainless steel countertop toaster oven photographed from the front with its glass door open about 30 degrees and both round control knobs turned to different visible angles.",
+    "materials": "brushed stainless steel, black plastic knobs, clear glass",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "oven body",
+        "role": "static"
+      },
+      {
+        "name": "glass front door",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "swings downward on bottom hinge"
+      },
+      {
+        "name": "upper control knob",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "rotates around front panel axis"
+      },
+      {
+        "name": "lower control knob",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "rotates around front panel axis"
+      }
+    ],
+    "scale_hint_m": 0.28
+  },
+  {
+    "slug": "two_drawer_filing_cabinet",
+    "category": "furniture",
+    "name": "Two-drawer filing cabinet",
+    "image_subject": "A matte gray metal two-drawer filing cabinet shown three-quarter front with the top drawer pulled out slightly and the bottom drawer pulled out a little less so both drawer seams are clear.",
+    "materials": "painted steel, small plastic label holders, metal handles",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "cabinet shell",
+        "role": "static"
+      },
+      {
+        "name": "top drawer",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides out toward viewer"
+      },
+      {
+        "name": "bottom drawer",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides out toward viewer"
+      }
+    ],
+    "scale_hint_m": 0.72
+  },
+  {
+    "slug": "wheeled_carryon_suitcase",
+    "category": "container",
+    "name": "Wheeled carry-on suitcase",
+    "image_subject": "A hard-shell carry-on suitcase standing upright with its telescoping handle raised partway and two front spinner wheels turned at visible different angles.",
+    "materials": "ribbed polycarbonate shell, aluminum handle rails, rubber wheels",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "suitcase shell",
+        "role": "static"
+      },
+      {
+        "name": "telescoping handle",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides upward from top of case"
+      },
+      {
+        "name": "left front wheel",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "spins about caster axle"
+      },
+      {
+        "name": "right front wheel",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "spins about caster axle"
+      }
+    ],
+    "scale_hint_m": 0.65
+  },
+  {
+    "slug": "foot_pedal_trash_can",
+    "category": "container",
+    "name": "Foot-pedal trash can",
+    "image_subject": "A brushed metal cylindrical trash can posed from a low front angle with the foot pedal depressed and the domed lid lifted open about 30 degrees.",
+    "materials": "brushed stainless steel, black plastic liner, rubber pedal pad",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "can body",
+        "role": "static"
+      },
+      {
+        "name": "top lid",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "swings upward on rear hinge"
+      },
+      {
+        "name": "foot pedal",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "presses downward around front pivot"
+      }
+    ],
+    "scale_hint_m": 0.65
+  },
+  {
+    "slug": "cordless_power_drill",
+    "category": "tool",
+    "name": "Cordless power drill",
+    "image_subject": "A yellow cordless drill lying on its side with the trigger slightly squeezed and the black chuck collar rotated so its ridges and seam are prominent.",
+    "materials": "molded plastic housing, rubber grip, black metal chuck, lithium battery pack",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "drill body",
+        "role": "static"
+      },
+      {
+        "name": "trigger",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides inward into handle"
+      },
+      {
+        "name": "chuck collar",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "rotates around drill bit axis"
+      }
+    ],
+    "scale_hint_m": 0.23
+  },
+  {
+    "slug": "toy_dump_truck",
+    "category": "toy",
+    "name": "Toy dump truck",
+    "image_subject": "A bright plastic toy dump truck shown three-quarter side with its dump bed tipped upward slightly and all four chunky wheels visible.",
+    "materials": "colored molded plastic, rubber-like black tires, small metal axles",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "truck chassis and cab",
+        "role": "static"
+      },
+      {
+        "name": "dump bed",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "tilts upward on rear hinge"
+      },
+      {
+        "name": "front wheel axle",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "spins about front axle"
+      },
+      {
+        "name": "rear wheel axle",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "spins about rear axle"
+      }
+    ],
+    "scale_hint_m": 0.18
+  },
+  {
+    "slug": "bathroom_vanity_cabinet",
+    "category": "fixture",
+    "name": "Bathroom vanity cabinet",
+    "image_subject": "A white bathroom vanity with sink top photographed straight on with both lower cabinet doors cracked open and the center drawer pulled forward slightly.",
+    "materials": "painted wood panels, ceramic sink, chrome handles",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "vanity frame and sink",
+        "role": "static"
+      },
+      {
+        "name": "left cabinet door",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "swings open on left hinge"
+      },
+      {
+        "name": "right cabinet door",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "swings open on right hinge"
+      },
+      {
+        "name": "center drawer",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides out toward viewer"
+      }
+    ],
+    "scale_hint_m": 0.85
+  },
+  {
+    "slug": "open_clamshell_laptop",
+    "category": "electronics",
+    "name": "Open clamshell laptop",
+    "image_subject": "A slim silver laptop on a plain surface with the screen opened to about 110 degrees and the hinge barrels clearly visible along the back edge.",
+    "materials": "anodized aluminum, black glass screen, dark keyboard keys",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "keyboard base",
+        "role": "static"
+      },
+      {
+        "name": "display panel",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "rotates open around rear hinge"
+      }
+    ],
+    "scale_hint_m": 0.22
+  },
+  {
+    "slug": "compound_microscope",
+    "category": "tool",
+    "name": "Compound microscope",
+    "image_subject": "A black-and-white compound microscope facing left with the stage shifted slightly to one side and both large focus knobs set at visibly different rotations.",
+    "materials": "painted metal frame, glass lenses, black plastic knobs",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "microscope frame",
+        "role": "static"
+      },
+      {
+        "name": "specimen stage",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides laterally across frame"
+      },
+      {
+        "name": "left focus knob",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "rotates around side axis"
+      },
+      {
+        "name": "right focus knob",
+        "role": "movable",
+        "joint": "continuous",
+        "motion": "rotates around side axis"
+      }
+    ],
+    "scale_hint_m": 0.38
+  },
+  {
+    "slug": "sliding_sash_window",
+    "category": "fixture",
+    "name": "Sliding sash window",
+    "image_subject": "A white framed horizontal sliding window shown head-on with the right glass sash slid open a short distance to reveal the track and overlap seam.",
+    "materials": "painted vinyl frame, clear glass panes, rubber seals",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "outer window frame",
+        "role": "static"
+      },
+      {
+        "name": "left fixed sash",
+        "role": "static"
+      },
+      {
+        "name": "right sliding sash",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides horizontally along track"
+      }
+    ],
+    "scale_hint_m": 1.1
+  },
+  {
+    "slug": "hinged_jewelry_box",
+    "category": "container",
+    "name": "Hinged jewelry box",
+    "image_subject": "A small wooden jewelry box photographed from the front with its top lid open about 30 degrees and a tiny lower drawer pulled out halfway.",
+    "materials": "polished wood veneer, brass hinges, velvet-lined interior, small metal pull",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "box body",
+        "role": "static"
+      },
+      {
+        "name": "top lid",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "swings upward on rear hinge"
+      },
+      {
+        "name": "lower drawer",
+        "role": "movable",
+        "joint": "prismatic",
+        "motion": "slides out toward viewer"
+      }
+    ],
+    "scale_hint_m": 0.18
+  },
+  {
+    "slug": "folding_step_stool",
+    "category": "furniture",
+    "name": "Folding step stool",
+    "image_subject": "A lightweight folding step stool shown partly folded with the front leg frame, rear leg frame, and lower step all separated enough to reveal their hinge joints.",
+    "materials": "powder-coated steel tubes, textured plastic steps, rubber feet",
+    "articulated": true,
+    "parts": [
+      {
+        "name": "top platform",
+        "role": "static"
+      },
+      {
+        "name": "front leg frame",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "folds inward under platform"
+      },
+      {
+        "name": "rear leg frame",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "folds inward under platform"
+      },
+      {
+        "name": "lower step",
+        "role": "movable",
+        "joint": "revolute",
+        "motion": "pivots upward between leg frames"
+      }
+    ],
+    "scale_hint_m": 0.45
+  },
+  {
+    "slug": "ceramic_coffee_mug",
+    "category": "container",
+    "name": "Ceramic coffee mug",
+    "image_subject": "A glossy navy ceramic coffee mug stands upright in a product photo with its C-shaped handle fully visible against a plain background.",
+    "materials": "glazed ceramic",
+    "articulated": false,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.1,
+    "kind": "rigid"
+  },
+  {
+    "slug": "forged_claw_hammer",
+    "category": "tool",
+    "name": "Forged claw hammer",
+    "image_subject": "A forged steel claw hammer with a black rubber grip lies diagonally in a product photo so the head, claw, neck, and handle silhouette are clear.",
+    "materials": "brushed steel head, rubberized handle",
+    "articulated": false,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.33,
+    "kind": "rigid"
+  },
+  {
+    "slug": "red_clay_brick",
+    "category": "other",
+    "name": "Red clay brick",
+    "image_subject": "A weathered red clay brick is shown in a three-quarter product view with rough edges, shallow face grooves, and porous texture visible.",
+    "materials": "fired clay masonry",
+    "articulated": false,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.065,
+    "kind": "rigid"
+  },
+  {
+    "slug": "rubber_hex_dumbbell",
+    "category": "other",
+    "name": "Rubber hex dumbbell",
+    "image_subject": "A black rubber hex dumbbell rests on one flat end in a product photo with the knurled chrome grip and both hexagonal weights visible.",
+    "materials": "rubber-coated iron heads, chrome steel grip",
+    "articulated": false,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.16,
+    "kind": "rigid"
+  },
+  {
+    "slug": "tall_glass_flower_vase",
+    "category": "container",
+    "name": "Tall glass flower vase",
+    "image_subject": "A clear tall glass flower vase stands empty in a product photo, angled slightly to show its narrow neck, flared rim, and thick base.",
+    "materials": "transparent molded glass",
+    "articulated": false,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.3,
+    "kind": "rigid"
+  },
+  {
+    "slug": "vented_bicycle_helmet",
+    "category": "other",
+    "name": "Vented bicycle helmet",
+    "image_subject": "A matte white bicycle helmet is displayed in a front three-quarter product view with its rigid shell, vents, and inner foam edge visible.",
+    "materials": "polycarbonate shell, expanded foam liner",
+    "articulated": false,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.16,
+    "kind": "rigid"
+  },
+  {
+    "slug": "tufted_throw_pillow",
+    "category": "other",
+    "name": "Tufted throw pillow",
+    "image_subject": "A square velvet throw pillow with corner piping and a central tuft, photographed upright while slightly squeezed at one side to show soft deformation.",
+    "materials": "velvet fabric cover with polyester fiber stuffing",
+    "articulated": false,
+    "deformable": true,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.45,
+    "kind": "deformable"
+  },
+  {
+    "slug": "plush_teddy_bear",
+    "category": "toy",
+    "name": "Plush teddy bear",
+    "image_subject": "A seated brown plush teddy bear with rounded ears, stitched paws, and a soft belly visibly compressed against the surface.",
+    "materials": "fuzzy synthetic plush fabric with fiberfill stuffing and plastic eyes",
+    "articulated": false,
+    "deformable": true,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.32,
+    "kind": "deformable"
+  },
+  {
+    "slug": "yellow_kitchen_sponge",
+    "category": "tool",
+    "name": "Kitchen sponge",
+    "image_subject": "A rectangular yellow kitchen sponge with a green scrub layer, shown partly compressed at one corner on a clean white surface.",
+    "materials": "porous cellulose foam with abrasive nylon scrub pad",
+    "articulated": false,
+    "deformable": true,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.03,
+    "kind": "deformable"
+  },
+  {
+    "slug": "rubber_bath_duck",
+    "category": "toy",
+    "name": "Rubber bath duck",
+    "image_subject": "A bright yellow rubber bath duck with orange beak, posed at a slight tilt with the side subtly dented inward.",
+    "materials": "soft hollow vinyl rubber with painted details",
+    "articulated": false,
+    "deformable": true,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.09,
+    "kind": "deformable"
+  },
+  {
+    "slug": "round_stress_ball",
+    "category": "other",
+    "name": "Stress ball",
+    "image_subject": "A blue foam stress ball resting on a tabletop, visibly flattened on the bottom with shallow finger-like dents around its surface.",
+    "materials": "soft polyurethane foam with matte colored skin",
+    "articulated": false,
+    "deformable": true,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.07,
+    "kind": "deformable"
+  },
+  {
+    "slug": "chair_seat_cushion",
+    "category": "furniture",
+    "name": "Chair seat cushion",
+    "image_subject": "A thick square chair cushion with fabric seams and tie straps, photographed with one corner sagging slightly over the edge.",
+    "materials": "woven cotton-polyester cover with soft foam insert",
+    "articulated": false,
+    "deformable": true,
+    "parts": [
+      {
+        "name": "body",
+        "role": "static"
+      }
+    ],
+    "scale_hint_m": 0.08,
+    "kind": "deformable"
+  }
+]

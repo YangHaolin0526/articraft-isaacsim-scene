@@ -1,0 +1,33 @@
+{
+  "object": "plush_teddy_bear",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.32,
+  "links": {
+    "body": {
+      "mass_kg": 0.23,
+      "box_size_m": [
+        0.28339,
+        0.25946,
+        0.32
+      ],
+      "friction_static": 1.1,
+      "friction_dynamic": 0.85,
+      "restitution": 0.04,
+      "material": "fuzzy plush fabric"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 8,
+    "velocity_iterations": 2
+  },
+  "deformable": {
+    "type": "fem_softbody",
+    "youngs_modulus_pa": 500000.0,
+    "poissons_ratio": 0.4,
+    "damping": 0.05,
+    "rest_offset": 0.001,
+    "self_collision": true
+  }
+}

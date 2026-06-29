@@ -1,0 +1,84 @@
+{
+  "up_axis": "z",
+  "front_axis": "-y",
+  "parts": [
+    {
+      "name": "body",
+      "bbox_min": [
+        -0.326,
+        -0.3074,
+        0.0
+      ],
+      "bbox_max": [
+        0.326,
+        0.5,
+        0.9135
+      ],
+      "n_faces": 65110
+    },
+    {
+      "name": "top_drawer",
+      "bbox_min": [
+        -0.3145,
+        -0.4409,
+        0.4375
+      ],
+      "bbox_max": [
+        0.3143,
+        0.4999,
+        0.9121
+      ],
+      "n_faces": 29307
+    },
+    {
+      "name": "bottom_drawer",
+      "bbox_min": [
+        -0.3132,
+        -0.5,
+        0.0191
+      ],
+      "bbox_max": [
+        0.313,
+        0.5,
+        0.4737
+      ],
+      "n_faces": 25583
+    }
+  ],
+  "articulation": [
+    {
+      "part": "top_drawer",
+      "joint": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "range": [
+        0.0,
+        0.35
+      ],
+      "range_units": "meters",
+      "hinge_origin": null,
+      "state_in_mesh": "partially_open",
+      "motion": "slides out toward -Y (front face)"
+    },
+    {
+      "part": "bottom_drawer",
+      "joint": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "range": [
+        0.0,
+        0.35
+      ],
+      "range_units": "meters",
+      "hinge_origin": null,
+      "state_in_mesh": "partially_open",
+      "motion": "slides out toward -Y (front face)"
+    }
+  ]
+}

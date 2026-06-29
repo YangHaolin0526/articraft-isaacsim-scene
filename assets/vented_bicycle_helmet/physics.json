@@ -1,0 +1,25 @@
+{
+  "object": "vented_bicycle_helmet",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.366049,
+  "links": {
+    "body": {
+      "mass_kg": 0.32,
+      "box_size_m": [
+        0.29884,
+        0.36605,
+        0.16
+      ],
+      "friction_static": 0.55,
+      "friction_dynamic": 0.42,
+      "restitution": 0.18,
+      "material": "polycarbonate_eps"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 8,
+    "velocity_iterations": 2
+  }
+}

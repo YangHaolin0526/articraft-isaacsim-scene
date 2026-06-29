@@ -1,0 +1,92 @@
+{
+  "object": "two_drawer_filing_cabinet",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.788177,
+  "links": {
+    "body": {
+      "mass_kg": 24.0,
+      "box_size_m": [
+        0.51389,
+        0.63637,
+        0.72
+      ],
+      "friction_static": 0.55,
+      "friction_dynamic": 0.42,
+      "restitution": 0.04,
+      "material": "painted_steel"
+    },
+    "top_drawer": {
+      "mass_kg": 4.6,
+      "box_size_m": [
+        0.49561,
+        0.74152,
+        0.37407
+      ],
+      "friction_static": 0.45,
+      "friction_dynamic": 0.34,
+      "restitution": 0.04,
+      "material": "painted_steel_plastic"
+    },
+    "bottom_drawer": {
+      "mass_kg": 4.8,
+      "box_size_m": [
+        0.49356,
+        0.78818,
+        0.35831
+      ],
+      "friction_static": 0.45,
+      "friction_dynamic": 0.34,
+      "restitution": 0.04,
+      "material": "painted_steel_plastic"
+    }
+  },
+  "joints": {
+    "top_drawer_joint": {
+      "type": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "origin_m": [
+        -8e-05,
+        0.02325,
+        0.53186
+      ],
+      "limit": [
+        -0.10522,
+        0.0
+      ],
+      "stiffness": 0.0,
+      "damping": 18.0,
+      "effort": 80.0,
+      "velocity": 0.35
+    },
+    "bottom_drawer_joint": {
+      "type": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "origin_m": [
+        -8e-05,
+        0.0,
+        0.19421
+      ],
+      "limit": [
+        -0.1518,
+        0.0
+      ],
+      "stiffness": 0.0,
+      "damping": 20.0,
+      "effort": 85.0,
+      "velocity": 0.35
+    }
+  },
+  "solver": {
+    "position_iterations": 12,
+    "velocity_iterations": 4
+  }
+}

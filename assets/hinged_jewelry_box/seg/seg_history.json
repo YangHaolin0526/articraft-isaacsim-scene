@@ -1,0 +1,33 @@
+[
+  {
+    "iter": 1,
+    "status": "refine",
+    "reason": "top_lid leaks into body interior walls visible in front/side views; lower_drawer blue leaks onto body side panels and bottom in front/side views",
+    "warnings": [],
+    "separated": [
+      "top_lid",
+      "lower_drawer"
+    ]
+  },
+  {
+    "iter": 2,
+    "status": "clean",
+    "reason": "",
+    "warnings": [],
+    "separated": []
+  },
+  {
+    "iter": 3,
+    "status": "clean",
+    "reason": "",
+    "warnings": [],
+    "separated": []
+  },
+  {
+    "iter": 4,
+    "status": "clean",
+    "reason": "",
+    "warnings": [],
+    "separated": []
+  }
+]

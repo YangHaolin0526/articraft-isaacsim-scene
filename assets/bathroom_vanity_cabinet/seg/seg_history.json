@@ -1,0 +1,14 @@
+[
+  {
+    "iter": 1,
+    "status": "refine",
+    "reason": "right_cabinet_door (blue) leaks heavily onto right body side-panel (side view [3]); left_cabinet_door (pink) leaks onto lower body frame/legs near feet (persp [1])",
+    "warnings": []
+  },
+  {
+    "iter": 2,
+    "status": "clean",
+    "reason": "",
+    "warnings": []
+  }
+]

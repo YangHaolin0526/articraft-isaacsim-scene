@@ -1,0 +1,31 @@
+# Large 3D meshes (use Git LFS or download separately)
+*.glb
+*.obj
+*.mtl
+*.stl
+*.fbx
+
+# Textures (generated, large)
+assets/**/*.jpg
+assets/**/*.png
+!assets/*/input.png
+!assets/*/seg/seg_*.png
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.out
+logs/*.log
+
+# Blender temp
+*.blend1
+
+# Demo videos
+*.mp4
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "object": "tall_glass_flower_vase",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 1.17325,
+  "links": {
+    "body": {
+      "mass_kg": 1.2,
+      "box_size_m": [
+        1.17325,
+        1.17255,
+        0.3
+      ],
+      "friction_static": 0.45,
+      "friction_dynamic": 0.35,
+      "restitution": 0.2,
+      "material": "molded_glass"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 8,
+    "velocity_iterations": 2
+  }
+}

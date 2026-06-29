@@ -1,0 +1,25 @@
+{
+  "object": "compact_toaster_oven",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.288155,
+  "links": {
+    "body": {
+      "mass_kg": 5.0,
+      "box_size_m": [
+        0.26481,
+        0.28815,
+        0.28
+      ],
+      "friction_static": 0.8,
+      "friction_dynamic": 0.6,
+      "restitution": 0.05,
+      "material": "brushed stainless, glass, plastic"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 8,
+    "velocity_iterations": 2
+  }
+}

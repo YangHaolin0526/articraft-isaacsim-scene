@@ -1,0 +1,13 @@
+{
+  "slug": "compact_toaster_oven",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 140.9s",
+    "physics": "ok 15.5s",
+    "demo": "ok 157.3s"
+  },
+  "t_start": 1782587086.971097,
+  "t_total": 313.7,
+  "done": true
+}

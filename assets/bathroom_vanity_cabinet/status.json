@@ -1,0 +1,13 @@
+{
+  "slug": "bathroom_vanity_cabinet",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 124.4s",
+    "physics": "ok 19.1s",
+    "demo": "ok 156.3s"
+  },
+  "t_start": 1782587086.9705722,
+  "t_total": 299.8,
+  "done": true
+}

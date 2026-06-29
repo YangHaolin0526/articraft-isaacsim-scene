@@ -1,0 +1,13 @@
+{
+  "slug": "hinged_jewelry_box",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 115.1s",
+    "physics": "ok 21.0s",
+    "demo": "ok 163.0s"
+  },
+  "t_start": 1782587280.5827553,
+  "t_total": 299.1,
+  "done": true
+}

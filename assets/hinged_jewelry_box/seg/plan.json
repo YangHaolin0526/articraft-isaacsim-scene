@@ -1,0 +1,48 @@
+{
+  "up_axis": "z",
+  "front_axis": "-y",
+  "parts": [
+    {
+      "name": "top_lid",
+      "role": "movable",
+      "predicate": "c.z > 0.42",
+      "joint": "revolute",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "hinge_origin": [
+        0,
+        0.46,
+        0.38
+      ],
+      "state_in_mesh": "open",
+      "motion": "top lid swings open upward on rear hinge",
+      "range": [
+        0,
+        1.83
+      ],
+      "range_units": "radians"
+    },
+    {
+      "name": "lower_drawer",
+      "role": "movable",
+      "predicate": "(c.y < -0.38 and c.z < 0.22) or (c.y >= -0.38 and c.z < 0.15 and abs(c.x) < 0.36)",
+      "joint": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "state_in_mesh": "partially_open",
+      "motion": "lower drawer slides out toward viewer",
+      "range": [
+        0,
+        0.28
+      ],
+      "range_units": "meters"
+    }
+  ],
+  "body_name": "body"
+}

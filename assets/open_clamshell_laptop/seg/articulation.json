@@ -1,0 +1,57 @@
+{
+  "up_axis": "z",
+  "front_axis": "-y",
+  "parts": [
+    {
+      "name": "body",
+      "bbox_min": [
+        -0.5,
+        -0.4999,
+        0.0
+      ],
+      "bbox_max": [
+        0.5,
+        0.4999,
+        0.08
+      ],
+      "n_faces": 627605
+    },
+    {
+      "name": "display_panel",
+      "bbox_min": [
+        -0.2651,
+        0.1486,
+        0.0796
+      ],
+      "bbox_max": [
+        0.2649,
+        0.2017,
+        0.4514
+      ],
+      "n_faces": 131003
+    }
+  ],
+  "articulation": [
+    {
+      "part": "display_panel",
+      "joint": "revolute",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        -135,
+        0
+      ],
+      "range_units": "radians",
+      "hinge_origin": [
+        0.0,
+        0.18,
+        0.07
+      ],
+      "state_in_mesh": "open",
+      "motion": "display lid rotates open around rear hinge axis"
+    }
+  ]
+}

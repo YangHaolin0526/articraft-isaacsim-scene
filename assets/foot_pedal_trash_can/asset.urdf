@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="foot_pedal_trash_can">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0 0.325"/><mass value="7.5"/><inertia ixx="1.26626" ixy="0" ixz="0" iyy="1.26707" iyz="0" izz="2.00520"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body/body.obj" scale="1.26681 1.26681 1.26681"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.325"/><geometry><box size="1.26681 1.2663 0.65"/></geometry></collision>
+  </link>
+  <gazebo reference="body"><mu1>0.8</mu1><mu2>0.6</mu2></gazebo>
+</robot>

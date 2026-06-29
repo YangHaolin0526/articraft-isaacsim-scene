@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="plush_teddy_bear">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0 0.16"/><mass value="0.23"/><inertia ixx="0.00325" ixy="0" ixz="0" iyy="0.00350" iyz="0" izz="0.00283"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body/body.obj" scale="0.32000 0.32000 0.32000"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.16"/><geometry><box size="0.28339 0.25946 0.32"/></geometry></collision>
+  </link>
+  <gazebo reference="body"><mu1>1.1</mu1><mu2>0.85</mu2></gazebo>
+</robot>

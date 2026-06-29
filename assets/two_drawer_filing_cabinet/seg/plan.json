@@ -1,0 +1,43 @@
+{
+  "up_axis": "z",
+  "front_axis": "-y",
+  "parts": [
+    {
+      "name": "top_drawer",
+      "role": "movable",
+      "predicate": "(0.455 < c.z < 0.91) and (c.y < -0.30 or abs(c.x) < 0.28)",
+      "joint": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "state_in_mesh": "partially_open",
+      "motion": "slides out toward -Y (front face)",
+      "range": [
+        0.0,
+        0.35
+      ],
+      "range_units": "meters"
+    },
+    {
+      "name": "bottom_drawer",
+      "role": "movable",
+      "predicate": "(0.03 < c.z < 0.455) and (c.y < -0.30 or abs(c.x) < 0.28)",
+      "joint": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "state_in_mesh": "partially_open",
+      "motion": "slides out toward -Y (front face)",
+      "range": [
+        0.0,
+        0.35
+      ],
+      "range_units": "meters"
+    }
+  ],
+  "body_name": "body"
+}

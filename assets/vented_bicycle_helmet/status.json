@@ -1,0 +1,13 @@
+{
+  "slug": "vented_bicycle_helmet",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 22.3s",
+    "physics": "ok 20.9s",
+    "demo": "ok 168.9s"
+  },
+  "t_start": 1782587403.2389,
+  "t_total": 212.2,
+  "done": true
+}

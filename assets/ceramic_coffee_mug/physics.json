@@ -1,0 +1,25 @@
+{
+  "object": "ceramic_coffee_mug",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.114534,
+  "links": {
+    "body": {
+      "mass_kg": 0.36,
+      "box_size_m": [
+        0.11453,
+        0.08178,
+        0.1
+      ],
+      "friction_static": 0.55,
+      "friction_dynamic": 0.45,
+      "restitution": 0.12,
+      "material": "glazed ceramic"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 8,
+    "velocity_iterations": 2
+  }
+}

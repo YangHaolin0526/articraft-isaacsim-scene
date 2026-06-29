@@ -1,0 +1,8 @@
+Use case: product-mockup reference image for single-image 3D reconstruction.
+Primary subject: A forged steel claw hammer with a black rubber grip lies diagonally in a product photo so the head, claw, neck, and handle silhouette are clear.
+Materials/textures: brushed steel head, rubberized handle
+Scene: plain matte light-gray studio background, no floor plane, soft even studio lighting,
+crisp silhouette, the whole object centered with generous padding.
+Pose: a clean three-quarter elevated view showing overall shape and thickness.
+Constraints: show exactly ONE object; physically plausible proportions; no text, logo,
+watermark, hands, people, packaging, room context, harsh cast shadow, or extra props.

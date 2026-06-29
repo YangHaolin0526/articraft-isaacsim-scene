@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="forged_claw_hammer">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0 0.165"/><mass value="0.75"/><inertia ixx="0.35160" ixy="0" ixz="0" iyy="0.09446" iyz="0" izz="0.43244"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body/body.obj" scale="2.34875 2.34875 2.34875"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.165"/><geometry><box size="1.18424 2.34875 0.33"/></geometry></collision>
+  </link>
+  <gazebo reference="body"><mu1>0.85</mu1><mu2>0.65</mu2></gazebo>
+</robot>

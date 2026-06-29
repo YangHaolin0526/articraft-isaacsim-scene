@@ -1,0 +1,59 @@
+{
+  "object": "open_clamshell_laptop",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 2.75,
+  "links": {
+    "body": {
+      "mass_kg": 1.35,
+      "box_size_m": [
+        2.75,
+        2.74945,
+        0.22
+      ],
+      "friction_static": 0.7,
+      "friction_dynamic": 0.5,
+      "restitution": 0.05,
+      "material": "anodized_aluminum_keyboard"
+    },
+    "display_panel": {
+      "mass_kg": 0.65,
+      "box_size_m": [
+        1.4575,
+        0.14602,
+        1.02245
+      ],
+      "friction_static": 0.45,
+      "friction_dynamic": 0.35,
+      "restitution": 0.03,
+      "material": "black_glass_aluminum"
+    }
+  },
+  "joints": {
+    "display_panel_joint": {
+      "type": "revolute",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "origin_m": [
+        0.0,
+        0.495,
+        0.1925
+      ],
+      "limit": [
+        -2.35619,
+        0.0
+      ],
+      "stiffness": 0,
+      "damping": 0.15,
+      "effort": 3,
+      "velocity": 2
+    }
+  },
+  "solver": {
+    "position_iterations": 8,
+    "velocity_iterations": 2
+  }
+}

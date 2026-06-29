@@ -1,0 +1,13 @@
+{
+  "slug": "round_stress_ball",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 24.1s",
+    "physics": "ok 19.0s",
+    "demo": "ok 115.7s"
+  },
+  "t_start": 1782587609.4924347,
+  "t_total": 158.7,
+  "done": true
+}

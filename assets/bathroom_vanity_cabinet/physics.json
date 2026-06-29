@@ -1,0 +1,25 @@
+{
+  "object": "bathroom_vanity_cabinet",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.85,
+  "links": {
+    "body": {
+      "mass_kg": 52.0,
+      "box_size_m": [
+        0.65603,
+        0.70142,
+        0.85
+      ],
+      "friction_static": 0.65,
+      "friction_dynamic": 0.48,
+      "restitution": 0.04,
+      "material": "painted wood, ceramic, chrome"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 6,
+    "velocity_iterations": 2
+  }
+}

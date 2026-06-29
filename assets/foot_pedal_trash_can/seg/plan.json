@@ -1,0 +1,54 @@
+{
+  "status": "refine",
+  "reason": "foot_pedal is mostly tan/body color (missed); only a tiny nub is segmented blue. The pedal arm and paddle extending from the base are not captured. Top lid looks correctly pink but the hinge bracket on the body side appears tan (minor leakage risk). Foot pedal predicate needs to extend further out from the base in the -Y/front-low region.",
+  "up_axis": "Z",
+  "front_axis": "-Y",
+  "parts": [
+    {
+      "name": "top_lid",
+      "color": [
+        255,
+        180,
+        180
+      ],
+      "predicate": {
+        "type": "bbox",
+        "z_min": 0.78,
+        "z_max": 1.15,
+        "comment": "lid disk and hinge arm above top of cylinder body"
+      }
+    },
+    {
+      "name": "foot_pedal",
+      "color": [
+        100,
+        180,
+        255
+      ],
+      "predicate": {
+        "type": "and",
+        "predicates": [
+          {
+            "type": "bbox",
+            "z_min": -0.05,
+            "z_max": 0.18,
+            "comment": "low vertical range covering pedal thickness"
+          },
+          {
+            "type": "bbox",
+            "y_min": 0.1,
+            "y_max": 0.75,
+            "comment": "extends forward from base in front direction"
+          },
+          {
+            "type": "bbox",
+            "x_min": -0.25,
+            "x_max": 0.25,
+            "comment": "laterally centered on the pedal paddle"
+          }
+        ]
+      }
+    }
+  ],
+  "body_name": "body"
+}

@@ -1,0 +1,25 @@
+{
+  "object": "hinged_jewelry_box",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.18,
+  "links": {
+    "body": {
+      "mass_kg": 0.95,
+      "box_size_m": [
+        0.15026,
+        0.17971,
+        0.18
+      ],
+      "friction_static": 0.45,
+      "friction_dynamic": 0.32,
+      "restitution": 0.18,
+      "material": "polished wood veneer"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 6,
+    "velocity_iterations": 2
+  }
+}

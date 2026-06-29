@@ -1,0 +1,13 @@
+{
+  "slug": "foot_pedal_trash_can",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "cached",
+    "physics": "ok 24.6s",
+    "demo": "ok 166.9s"
+  },
+  "t_start": 1782587087.0797608,
+  "t_total": 191.5,
+  "done": true
+}

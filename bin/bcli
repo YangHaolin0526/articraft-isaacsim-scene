@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# bcli — convenient Blender CLI wrapper for headless / LLM-driven workflows.
+#
+# Designed so an LLM (or any automation) can drive Blender and get clean,
+# parseable feedback:
+#   * meaningful exit codes  (Python exceptions -> exit 1, via --python-exit-code)
+#   * machine-readable scene introspection (`info`, JSON)
+#   * visual feedback for multimodal models (`snapshot`, reliable Cycles-CPU PNG)
+#
+# Docs: https://docs.blender.org/manual/en/latest/advanced/command_line/index.html
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BLENDER_DIR="$HERE/blender-4.5.11-linux-x64"
+BLENDER="$BLENDER_DIR/blender"
+PYBIN="$BLENDER_DIR/4.5/python/bin/python3.11"
+
+usage() {
+  cat <<'EOF'
+bcli — Blender headless CLI helper
+
+USAGE
+  bcli run <script.py> [-- args...]        Run a Python script headless
+  bcli exec '<python code>' [-- args...]   Run inline Python headless
+  bcli edit <file.blend> <script.py> [-- args...]
+                                           Open a .blend, then run a script on it
+  bcli render <file.blend> [out] [frame]   Render a frame (out default: /tmp/bcli_render_)
+  bcli info [file.blend]                   Dump scene state as JSON (objects, cams, etc.)
+  bcli snapshot <out.png> [file.blend] [samples]
+                                           Render scene to one PNG (Cycles CPU, for vision)
+  bcli console [file.blend]                Interactive Python console (headless)
+  bcli pip <args...>                       pip for Blender's bundled Python 3.11
+  bcli python <args...>                    Run Blender's bundled Python directly
+  bcli raw <args...>                       Pass args straight to the blender binary
+  bcli version                             Print Blender version
+
+NOTES
+  * Scripts read CLI args after `--` via  sys.argv[sys.argv.index("--")+1:]
+  * Exit code is non-zero if your Python raises (good for agent loops).
+  * `snapshot` forces Cycles CPU for reliability on a GPU-less headless host.
+EOF
+}
+
+require_blender() {
+  [[ -x "$BLENDER" ]] || { echo "ERROR: blender not found at $BLENDER" >&2; exit 127; }
+}
+
+cmd="${1:-}"; shift || true
+require_blender
+
+case "$cmd" in
+  run)
+    [[ $# -ge 1 ]] || { echo "usage: bcli run <script.py> [-- args...]" >&2; exit 2; }
+    script="$1"; shift
+    [[ "${1:-}" == "--" ]] && shift || true
+    exec "$BLENDER" --background --python-exit-code 1 --python "$script" -- "$@"
+    ;;
+
+  exec)
+    [[ $# -ge 1 ]] || { echo "usage: bcli exec '<python>' [-- args...]" >&2; exit 2; }
+    code="$1"; shift
+    [[ "${1:-}" == "--" ]] && shift || true
+    exec "$BLENDER" --background --python-exit-code 1 --python-expr "$code" -- "$@"
+    ;;
+
+  edit)
+    [[ $# -ge 2 ]] || { echo "usage: bcli edit <file.blend> <script.py> [-- args...]" >&2; exit 2; }
+    blend="$1"; script="$2"; shift 2
+    [[ "${1:-}" == "--" ]] && shift || true
+    exec "$BLENDER" --background "$blend" --python-exit-code 1 --python "$script" -- "$@"
+    ;;
+
+  render)
+    [[ $# -ge 1 ]] || { echo "usage: bcli render <file.blend> [out] [frame]" >&2; exit 2; }
+    blend="$1"; out="${2:-/tmp/bcli_render_}"; frame="${3:-1}"
+    exec "$BLENDER" --background "$blend" --render-output "$out" --render-frame "$frame"
+    ;;
+
+  info)
+    blend="${1:-}"
+    read -r -d '' PY <<'PYEOF' || true
+import bpy, json, sys
+def loc(o): return [round(c,4) for c in o.location]
+sc = bpy.context.scene
+data = {
+  "blender": bpy.app.version_string,
+  "file": bpy.data.filepath or None,
+  "scene": sc.name,
+  "engine": sc.render.engine,
+  "frame_range": [sc.frame_start, sc.frame_end, sc.frame_current],
+  "resolution": [sc.render.resolution_x, sc.render.resolution_y,
+                 sc.render.resolution_percentage],
+  "objects": [{"name": o.name, "type": o.type, "location": loc(o)} for o in sc.objects],
+  "cameras": [o.name for o in sc.objects if o.type == 'CAMERA'],
+  "active_camera": sc.camera.name if sc.camera else None,
+  "materials": [m.name for m in bpy.data.materials],
+  "collections": [c.name for c in bpy.data.collections],
+}
+print("===BCLI_JSON_START===")
+print(json.dumps(data, indent=2))
+print("===BCLI_JSON_END===")
+PYEOF
+    if [[ -n "$blend" ]]; then
+      raw_out="$("$BLENDER" --background "$blend" --python-exit-code 1 --python-expr "$PY" 2>/dev/null)"
+    else
+      raw_out="$("$BLENDER" --background --python-exit-code 1 --python-expr "$PY" 2>/dev/null)"
+    fi
+    # Emit only the JSON payload (clean signal for the model).
+    echo "$raw_out" | sed -n '/===BCLI_JSON_START===/,/===BCLI_JSON_END===/p' \
+                    | sed '1d;$d'
+    ;;
+
+  snapshot)
+    [[ $# -ge 1 ]] || { echo "usage: bcli snapshot <out.png> [file.blend] [samples]" >&2; exit 2; }
+    out="$1"; blend="${2:-}"; samples="${3:-16}"
+    read -r -d '' PY <<'PYEOF' || true
+import bpy, sys
+a = sys.argv[sys.argv.index("--")+1:]
+out, samples = a[0], int(a[1])
+sc = bpy.context.scene
+sc.render.engine = 'CYCLES'
+sc.cycles.device = 'CPU'
+sc.cycles.samples = samples
+sc.render.image_settings.file_format = 'PNG'
+sc.render.filepath = out
+bpy.ops.render.render(write_still=True)
+print("SNAPSHOT_SAVED", out)
+PYEOF
+    if [[ -n "$blend" ]]; then
+      exec "$BLENDER" --background "$blend" --python-exit-code 1 --python-expr "$PY" -- "$out" "$samples"
+    else
+      exec "$BLENDER" --background --python-exit-code 1 --python-expr "$PY" -- "$out" "$samples"
+    fi
+    ;;
+
+  console)
+    blend="${1:-}"
+    if [[ -n "$blend" ]]; then
+      exec "$BLENDER" --background "$blend" --python-console
+    else
+      exec "$BLENDER" --background --python-console
+    fi
+    ;;
+
+  pip)     exec "$PYBIN" -m pip "$@" ;;
+  python)  exec "$PYBIN" "$@" ;;
+  raw)     exec "$BLENDER" "$@" ;;
+  version) exec "$BLENDER" --background --version ;;
+  ""|-h|--help|help) usage ;;
+  *) echo "Unknown command: $cmd" >&2; echo >&2; usage; exit 2 ;;
+esac

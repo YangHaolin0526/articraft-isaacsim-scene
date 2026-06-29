@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="compact_toaster_oven">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0 0.14"/><mass value="5.0"/><inertia ixx="0.06726" ixy="0" ixz="0" iyy="0.06189" iyz="0" izz="0.06381"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body/body.obj" scale="0.28815 0.28815 0.28815"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.14"/><geometry><box size="0.26481 0.28815 0.28"/></geometry></collision>
+  </link>
+  <gazebo reference="body"><mu1>0.8</mu1><mu2>0.6</mu2></gazebo>
+</robot>

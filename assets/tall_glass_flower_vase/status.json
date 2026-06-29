@@ -1,0 +1,13 @@
+{
+  "slug": "tall_glass_flower_vase",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 27.0s",
+    "physics": "ok 18.6s",
+    "demo": "ok 170.5s"
+  },
+  "t_start": 1782587388.422382,
+  "t_total": 216.2,
+  "done": true
+}

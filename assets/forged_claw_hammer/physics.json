@@ -1,0 +1,25 @@
+{
+  "object": "forged_claw_hammer",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 2.348754,
+  "links": {
+    "body": {
+      "mass_kg": 0.75,
+      "box_size_m": [
+        1.18424,
+        2.34875,
+        0.33
+      ],
+      "friction_static": 0.85,
+      "friction_dynamic": 0.65,
+      "restitution": 0.15,
+      "material": "brushed steel/rubber"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 6,
+    "velocity_iterations": 2
+  }
+}

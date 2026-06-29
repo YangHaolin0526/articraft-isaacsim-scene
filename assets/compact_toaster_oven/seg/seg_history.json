@@ -1,0 +1,35 @@
+[
+  {
+    "iter": 1,
+    "status": "refine",
+    "reason": "upper_control_knob and lower_control_knob predicates selected 0 faces; knobs are visible in seg renders as small pink circular protrusions \u2014 upper on top-right of front face, lower on bottom-front edge. Need geometry-based sphere/proximity predicates instead of failed ones.",
+    "warnings": [
+      "part 'upper_control_knob': ValueError: predicate selected 0 faces",
+      "part 'lower_control_knob': ValueError: predicate selected 0 faces"
+    ],
+    "separated": [
+      "glass_front_door"
+    ]
+  },
+  {
+    "iter": 2,
+    "status": "refine",
+    "reason": "All predicates failed; rewrote using centroid c targeting door on front face and two knobs on right side panel",
+    "warnings": [],
+    "separated": []
+  },
+  {
+    "iter": 3,
+    "status": "refine",
+    "reason": "All movable parts (door, handle, knobs) are tan/body color same as static body \u2014 no color separation exists in seg renders; rewriting predicates using centroid geometry to isolate door panel, handle bar, and control knobs from body mesh",
+    "warnings": [],
+    "separated": []
+  },
+  {
+    "iter": 4,
+    "status": "refine",
+    "reason": "0/3 movable parts captured; rewriting all predicates using centroid c to target door and two control knobs",
+    "warnings": [],
+    "separated": []
+  }
+]

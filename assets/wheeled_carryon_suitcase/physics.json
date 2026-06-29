@@ -1,0 +1,25 @@
+{
+  "object": "wheeled_carryon_suitcase",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 0.65,
+  "links": {
+    "body": {
+      "mass_kg": 3.4,
+      "box_size_m": [
+        0.37557,
+        0.21268,
+        0.65
+      ],
+      "friction_static": 0.65,
+      "friction_dynamic": 0.5,
+      "restitution": 0.18,
+      "material": "polycarbonate_rubber_aluminum"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 4,
+    "velocity_iterations": 1
+  }
+}

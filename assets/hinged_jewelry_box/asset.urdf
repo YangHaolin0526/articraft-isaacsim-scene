@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="hinged_jewelry_box">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0 0.09"/><mass value="0.95"/><inertia ixx="0.00512" ixy="0" ixz="0" iyy="0.00435" iyz="0" izz="0.00434"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body/body.obj" scale="0.18000 0.18000 0.18000"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.09"/><geometry><box size="0.15026 0.17971 0.18"/></geometry></collision>
+  </link>
+  <gazebo reference="body"><mu1>0.45</mu1><mu2>0.32</mu2></gazebo>
+</robot>

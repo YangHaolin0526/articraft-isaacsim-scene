@@ -1,0 +1,8 @@
+Use case: product-mockup reference image for single-image 3D reconstruction.
+Primary subject: A matte gray metal two-drawer filing cabinet shown three-quarter front with the top drawer pulled out slightly and the bottom drawer pulled out a little less so both drawer seams are clear.
+Materials/textures: painted steel, small plastic label holders, metal handles
+Scene: plain matte light-gray studio background, no floor plane, soft even studio lighting,
+crisp silhouette, the whole object centered with generous padding.
+Pose: three-quarter elevated view; each moving part is slightly actuated so its seam is clearly visible (top drawer slides out toward viewer; bottom drawer slides out toward viewer). The articulation must read clearly in the silhouette.
+Constraints: show exactly ONE object; physically plausible proportions; no text, logo,
+watermark, hands, people, packaging, room context, harsh cast shadow, or extra props.

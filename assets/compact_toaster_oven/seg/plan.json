@@ -1,0 +1,90 @@
+{
+  "status": "refine",
+  "reason": "0/3 movable parts captured; rewriting all predicates using centroid c to target door and two control knobs",
+  "up_axis": "Z",
+  "front_axis": "Y",
+  "body_name": "body",
+  "parts": [
+    {
+      "name": "door",
+      "parent": "body",
+      "joint_type": "revolute",
+      "joint_axis": [
+        1,
+        0,
+        0
+      ],
+      "joint_origin": {
+        "xyz": [
+          0.0,
+          0.45,
+          -0.3
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_limits": {
+        "lower": -1.5708,
+        "upper": 0.0
+      },
+      "predicate": "c.y > 0.28 and abs(c.x) < 0.34 and c.z < 0.18"
+    },
+    {
+      "name": "knob_top",
+      "parent": "body",
+      "joint_type": "revolute",
+      "joint_axis": [
+        0,
+        1,
+        0
+      ],
+      "joint_origin": {
+        "xyz": [
+          0.43,
+          0.32,
+          0.3
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_limits": {
+        "lower": -3.14159,
+        "upper": 3.14159
+      },
+      "predicate": "c.x > 0.30 and c.z > 0.18"
+    },
+    {
+      "name": "knob_bottom",
+      "parent": "body",
+      "joint_type": "revolute",
+      "joint_axis": [
+        0,
+        1,
+        0
+      ],
+      "joint_origin": {
+        "xyz": [
+          0.43,
+          0.32,
+          -0.38
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_limits": {
+        "lower": -3.14159,
+        "upper": 3.14159
+      },
+      "predicate": "c.x > 0.30 and c.z < -0.28"
+    }
+  ]
+}

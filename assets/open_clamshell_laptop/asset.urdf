@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<robot name="open_clamshell_laptop">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0 0.11"/><mass value="1.35"/><inertia ixx="0.85589" ixy="0" ixz="0" iyy="0.85623" iyz="0" izz="1.70122"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body.obj" scale="2.75000 2.75000 2.75000"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.11"/><geometry><box size="2.75 2.74945 0.22"/></geometry></collision>
+  </link>
+  <link name="display_panel">
+    <inertial><origin xyz="-0.00027 -0.01334 0.53763"/><mass value="0.65"/><inertia ixx="0.05778" ixy="0" ixz="0" iyy="0.17169" iyz="0" izz="0.11622"/></inertial>
+    <visual><origin xyz="-0.0 -0.495 -0.1925"/><geometry><mesh filename="meshes/display_panel.obj" scale="2.75000 2.75000 2.75000"/></geometry></visual>
+    <collision><origin xyz="-0.00027 -0.01334 0.53763"/><geometry><box size="1.4575 0.14602 1.02245"/></geometry></collision>
+  </link>
+  <joint name="display_panel_joint" type="revolute">
+    <parent link="body"/>
+    <child link="display_panel"/>
+    <origin xyz="0.0 0.495 0.1925" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.35619" upper="0.0" effort="3" velocity="2"/>
+    <dynamics damping="0.15" friction="0.45"/>
+  </joint>
+  <gazebo reference="body"><mu1>0.7</mu1><mu2>0.5</mu2></gazebo>
+  <gazebo reference="display_panel"><mu1>0.45</mu1><mu2>0.35</mu2></gazebo>
+</robot>

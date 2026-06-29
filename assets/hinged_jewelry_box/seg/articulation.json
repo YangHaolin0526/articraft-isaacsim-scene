@@ -1,0 +1,88 @@
+{
+  "up_axis": "z",
+  "front_axis": "-y",
+  "parts": [
+    {
+      "name": "body",
+      "bbox_min": [
+        -0.4173,
+        -0.4952,
+        0.0005
+      ],
+      "bbox_max": [
+        0.4172,
+        0.4992,
+        0.4291
+      ],
+      "n_faces": 57557
+    },
+    {
+      "name": "top_lid",
+      "bbox_min": [
+        -0.4174,
+        0.1914,
+        0.4089
+      ],
+      "bbox_max": [
+        0.4174,
+        0.4946,
+        1.0
+      ],
+      "n_faces": 41274
+    },
+    {
+      "name": "lower_drawer",
+      "bbox_min": [
+        -0.3774,
+        -0.4992,
+        0.0
+      ],
+      "bbox_max": [
+        0.3709,
+        0.4037,
+        0.2324
+      ],
+      "n_faces": 21165
+    }
+  ],
+  "articulation": [
+    {
+      "part": "top_lid",
+      "joint": "revolute",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        0,
+        1.83
+      ],
+      "range_units": "radians",
+      "hinge_origin": [
+        0,
+        0.46,
+        0.38
+      ],
+      "state_in_mesh": "open",
+      "motion": "top lid swings open upward on rear hinge"
+    },
+    {
+      "part": "lower_drawer",
+      "joint": "prismatic",
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "range": [
+        0,
+        0.28
+      ],
+      "range_units": "meters",
+      "hinge_origin": null,
+      "state_in_mesh": "partially_open",
+      "motion": "lower drawer slides out toward viewer"
+    }
+  ]
+}

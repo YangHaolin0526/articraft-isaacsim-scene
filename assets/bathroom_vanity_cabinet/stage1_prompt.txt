@@ -1,0 +1,8 @@
+Use case: product-mockup reference image for single-image 3D reconstruction.
+Primary subject: A white bathroom vanity with sink top photographed straight on with both lower cabinet doors cracked open and the center drawer pulled forward slightly.
+Materials/textures: painted wood panels, ceramic sink, chrome handles
+Scene: plain matte light-gray studio background, no floor plane, soft even studio lighting,
+crisp silhouette, the whole object centered with generous padding.
+Pose: three-quarter elevated view; each moving part is slightly actuated so its seam is clearly visible (left cabinet door swings open on left hinge; right cabinet door swings open on right hinge; center drawer slides out toward viewer). The articulation must read clearly in the silhouette.
+Constraints: show exactly ONE object; physically plausible proportions; no text, logo,
+watermark, hands, people, packaging, room context, harsh cast shadow, or extra props.

@@ -1,0 +1,8 @@
+Use case: product-mockup reference image for single-image 3D reconstruction.
+Primary subject: A slim silver laptop on a plain surface with the screen opened to about 110 degrees and the hinge barrels clearly visible along the back edge.
+Materials/textures: anodized aluminum, black glass screen, dark keyboard keys
+Scene: plain matte light-gray studio background, no floor plane, soft even studio lighting,
+crisp silhouette, the whole object centered with generous padding.
+Pose: three-quarter elevated view; each moving part is slightly actuated so its seam is clearly visible (display panel rotates open around rear hinge). The articulation must read clearly in the silhouette.
+Constraints: show exactly ONE object; physically plausible proportions; no text, logo,
+watermark, hands, people, packaging, room context, harsh cast shadow, or extra props.

@@ -1,0 +1,13 @@
+{
+  "slug": "wheeled_carryon_suitcase",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 70.2s",
+    "physics": "ok 9.4s",
+    "demo": "ok 114.0s"
+  },
+  "t_start": 1782587086.9702566,
+  "t_total": 193.6,
+  "done": true
+}

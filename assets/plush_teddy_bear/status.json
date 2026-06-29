@@ -1,0 +1,13 @@
+{
+  "slug": "plush_teddy_bear",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 33.7s",
+    "physics": "ok 15.7s",
+    "demo": "ok 124.4s"
+  },
+  "t_start": 1782587581.745013,
+  "t_total": 173.8,
+  "done": true
+}

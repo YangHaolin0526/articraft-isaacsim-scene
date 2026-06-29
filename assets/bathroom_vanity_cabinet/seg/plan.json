@@ -1,0 +1,120 @@
+{
+  "status": "refine",
+  "reason": "right_cabinet_door (blue) leaks heavily onto right body side-panel (side view [3]); left_cabinet_door (pink) leaks onto lower body frame/legs near feet (persp [1])",
+  "up_axis": "Z",
+  "front_axis": "-Y",
+  "parts": [
+    {
+      "name": "left_cabinet_door",
+      "parent": "body",
+      "joint_type": "revolute",
+      "joint_axis": "Z",
+      "predicate": {
+        "type": "bounds",
+        "x": [
+          -0.3,
+          -0.03
+        ],
+        "y": [
+          -0.26,
+          0.28
+        ],
+        "z": [
+          0.08,
+          0.42
+        ]
+      },
+      "joint_origin": {
+        "xyz": [
+          -0.27,
+          -0.24,
+          0.25
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_limits": {
+        "lower": -1.5708,
+        "upper": 0.0
+      }
+    },
+    {
+      "name": "right_cabinet_door",
+      "parent": "body",
+      "joint_type": "revolute",
+      "joint_axis": "Z",
+      "predicate": {
+        "type": "bounds",
+        "x": [
+          0.03,
+          0.28
+        ],
+        "y": [
+          -0.26,
+          0.04
+        ],
+        "z": [
+          0.08,
+          0.42
+        ]
+      },
+      "joint_origin": {
+        "xyz": [
+          0.27,
+          -0.24,
+          0.25
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_limits": {
+        "lower": 0.0,
+        "upper": 1.5708
+      }
+    },
+    {
+      "name": "center_drawer",
+      "parent": "body",
+      "joint_type": "prismatic",
+      "joint_axis": "-Y",
+      "predicate": {
+        "type": "bounds",
+        "x": [
+          -0.22,
+          0.22
+        ],
+        "y": [
+          -0.28,
+          0.2
+        ],
+        "z": [
+          0.36,
+          0.54
+        ]
+      },
+      "joint_origin": {
+        "xyz": [
+          0.0,
+          -0.22,
+          0.45
+        ],
+        "rpy": [
+          0,
+          0,
+          0
+        ]
+      },
+      "joint_limits": {
+        "lower": 0.0,
+        "upper": 0.3
+      }
+    }
+  ],
+  "body_name": "body"
+}

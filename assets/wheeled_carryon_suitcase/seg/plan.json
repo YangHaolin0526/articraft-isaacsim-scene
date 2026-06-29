@@ -1,0 +1,97 @@
+{
+  "status": "refine",
+  "reason": "Telescoping handle color leaks into the top carry handle bar area on the body; left_front_wheel green paint only covers one rear wheel (side view shows only one green wheel at bottom-right, front view shows both bottom wheels are body-colored); right_front_wheel segment appears missing or merged. Need to split left/right front wheels by X position and ensure all four spinner wheels are correctly colored.",
+  "up_axis": "Z",
+  "front_axis": "Y",
+  "parts": [
+    {
+      "name": "telescoping_handle",
+      "color": [
+        255,
+        182,
+        193
+      ],
+      "predicate": {
+        "type": "and",
+        "conditions": [
+          {
+            "type": "bbox",
+            "axis": "Z",
+            "min": 0.55,
+            "max": 1.0,
+            "space": "normalized"
+          },
+          {
+            "type": "bbox",
+            "axis": "Y",
+            "min": 0.3,
+            "max": 0.75,
+            "space": "normalized"
+          },
+          {
+            "type": "bbox",
+            "axis": "X",
+            "min": 0.3,
+            "max": 0.7,
+            "space": "normalized"
+          }
+        ]
+      }
+    },
+    {
+      "name": "left_front_wheel",
+      "color": [
+        144,
+        238,
+        144
+      ],
+      "predicate": {
+        "type": "and",
+        "conditions": [
+          {
+            "type": "bbox",
+            "axis": "Z",
+            "min": 0.0,
+            "max": 0.18,
+            "space": "normalized"
+          },
+          {
+            "type": "bbox",
+            "axis": "X",
+            "min": 0.0,
+            "max": 0.45,
+            "space": "normalized"
+          }
+        ]
+      }
+    },
+    {
+      "name": "right_front_wheel",
+      "color": [
+        173,
+        216,
+        230
+      ],
+      "predicate": {
+        "type": "and",
+        "conditions": [
+          {
+            "type": "bbox",
+            "axis": "Z",
+            "min": 0.0,
+            "max": 0.18,
+            "space": "normalized"
+          },
+          {
+            "type": "bbox",
+            "axis": "X",
+            "min": 0.55,
+            "max": 1.0,
+            "space": "normalized"
+          }
+        ]
+      }
+    }
+  ],
+  "body_name": "body"
+}

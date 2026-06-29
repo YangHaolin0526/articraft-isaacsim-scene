@@ -1,0 +1,13 @@
+{
+  "slug": "tufted_throw_pillow",
+  "stages": {
+    "image": "cached",
+    "mesh": "cached",
+    "segment": "ok 45.3s",
+    "physics": "ok 32.5s",
+    "demo": "ok 129.6s"
+  },
+  "t_start": 1782587498.7540834,
+  "t_total": 207.5,
+  "done": true
+}

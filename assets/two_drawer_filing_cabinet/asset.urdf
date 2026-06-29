@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot name="two_drawer_filing_cabinet">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0759 0.36"/><mass value="24.0"/><inertia ixx="1.84673" ixy="0" ixz="0" iyy="1.56497" iyz="0" izz="1.33810"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body/body.obj" scale="0.78818 0.78818 0.78818"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0759 0.36"/><geometry><box size="0.51389 0.63637 0.72"/></geometry></collision>
+  </link>
+  <link name="top_drawer">
+    <inertial><origin xyz="0.0 0.0 0.0"/><mass value="4.6"/><inertia ixx="0.26442" ixy="0" ixz="0" iyy="0.14780" iyz="0" izz="0.30493"/></inertial>
+    <visual><origin xyz="8e-05 -0.02325 -0.53186"/><geometry><mesh filename="meshes/top_drawer/top_drawer.obj" scale="0.78818 0.78818 0.78818"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.0"/><geometry><box size="0.49561 0.74152 0.37407"/></geometry></collision>
+  </link>
+  <link name="bottom_drawer">
+    <inertial><origin xyz="0.0 0.0 -0.0"/><mass value="4.8"/><inertia ixx="0.29985" ixy="0" ixz="0" iyy="0.14880" iyz="0" izz="0.34593"/></inertial>
+    <visual><origin xyz="8e-05 -0.0 -0.19421"/><geometry><mesh filename="meshes/bottom_drawer/bottom_drawer.obj" scale="0.78818 0.78818 0.78818"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 -0.0"/><geometry><box size="0.49356 0.78818 0.35831"/></geometry></collision>
+  </link>
+  <joint name="top_drawer_joint" type="prismatic">
+    <parent link="body"/>
+    <child link="top_drawer"/>
+    <origin xyz="-8e-05 0.02325 0.53186" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-0.10522" upper="0.0" effort="80.0" velocity="0.35"/>
+    <dynamics damping="18.0" friction="10.0"/>
+  </joint>
+  <joint name="bottom_drawer_joint" type="prismatic">
+    <parent link="body"/>
+    <child link="bottom_drawer"/>
+    <origin xyz="-8e-05 0.0 0.19421" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-0.1518" upper="0.0" effort="85.0" velocity="0.35"/>
+    <dynamics damping="20.0" friction="11.0"/>
+  </joint>
+  <gazebo reference="body"><mu1>0.55</mu1><mu2>0.42</mu2></gazebo>
+  <gazebo reference="top_drawer"><mu1>0.45</mu1><mu2>0.34</mu2></gazebo>
+  <gazebo reference="bottom_drawer"><mu1>0.45</mu1><mu2>0.34</mu2></gazebo>
+</robot>

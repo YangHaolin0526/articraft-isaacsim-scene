@@ -1,0 +1,25 @@
+{
+  "object": "foot_pedal_trash_can",
+  "engine": "isaac-physx",
+  "units": "meters",
+  "scale_to_meters": 1.26681,
+  "links": {
+    "body": {
+      "mass_kg": 7.5,
+      "box_size_m": [
+        1.26681,
+        1.2663,
+        0.65
+      ],
+      "friction_static": 0.8,
+      "friction_dynamic": 0.6,
+      "restitution": 0.12,
+      "material": "brushed stainless steel/plastic/rubber"
+    }
+  },
+  "joints": {},
+  "solver": {
+    "position_iterations": 6,
+    "velocity_iterations": 2
+  }
+}

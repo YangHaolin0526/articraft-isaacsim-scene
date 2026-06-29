@@ -1,0 +1,21 @@
+{
+  "up_axis": "z",
+  "front_axis": "-y",
+  "parts": [
+    {
+      "name": "body",
+      "bbox_min": [
+        -0.4428,
+        -0.4054,
+        0.0
+      ],
+      "bbox_max": [
+        0.4428,
+        0.4054,
+        1.0
+      ],
+      "n_faces": 119988
+    }
+  ],
+  "articulation": []
+}

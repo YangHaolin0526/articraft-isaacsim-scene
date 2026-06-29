@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot name="bathroom_vanity_cabinet">
+  <link name="body">
+    <inertial><origin xyz="0.0 0.0 0.425"/><mass value="52.0"/><inertia ixx="5.26279" ixy="0" ixz="0" iyy="4.99579" iyz="0" izz="3.99692"/></inertial>
+    <visual><origin xyz="-0.0 -0.0 -0.0"/><geometry><mesh filename="meshes/body/body.obj" scale="0.85000 0.85000 0.85000"/></geometry></visual>
+    <collision><origin xyz="0.0 0.0 0.425"/><geometry><box size="0.65603 0.70142 0.85"/></geometry></collision>
+  </link>
+  <gazebo reference="body"><mu1>0.65</mu1><mu2>0.48</mu2></gazebo>
+</robot>
